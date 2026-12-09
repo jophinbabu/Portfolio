@@ -1,12 +1,19 @@
 "use client";
 
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import { useRef, useState } from "react";
 
 export type Shot = { src: string; alt: string; width: number; height: number };
 
-export default function Gallery({ title, shots }: { title: string; shots: readonly Shot[] }) {
+type Props = {
+  title: string;
+  shots: readonly Shot[];
+  /** Positions in `shots` to show as large previews beside the button. */
+  preview?: readonly number[];
+};
+
+export default function Gallery({ title, shots, preview = [] }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState(0);
   const step = (by: number) => setIndex((i) => (i + by + shots.length) % shots.length);
@@ -18,31 +25,39 @@ export default function Gallery({ title, shots }: { title: string; shots: readon
   };
 
   return (
-    <>
-      <ul className="thumbs" aria-label={`${title} screenshots`}>
-        {shots.map((s, i) => (
-          <li key={s.src}>
-            <button type="button" onClick={() => open(i)} aria-label={`Enlarge: ${s.alt}`}>
-              <Image src={s.src} alt="" width={s.width} height={s.height} sizes="280px" />
-            </button>
-          </li>
-        ))}
-      </ul>
+    <div className="gallery">
+      {preview.length > 0 && (
+        <ul className="previews">
+          {preview.map((i) => (
+            <li key={shots[i].src}>
+              <button type="button" onClick={() => open(i)} aria-label={`Enlarge: ${shots[i].alt}`}>
+                <Image src={shots[i].src} alt="" fill sizes="(max-width: 820px) 60vw, 380px" />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <button type="button" className="button button-view" onClick={() => open(0)} aria-label={`View ${title} screenshots`}>
+        <Expand size={18} aria-hidden />
+        {shots.length > 1 ? `View all ${shots.length} images` : "View full image"}
+      </button>
       <dialog
         ref={dialog}
         className="viewer"
         aria-label={`${title} screenshots`}
-        onClick={(e) => e.target === e.currentTarget && dialog.current?.close()}
         onKeyDown={(e) => {
           if (e.key === "ArrowRight") step(1);
           if (e.key === "ArrowLeft") step(-1);
         }}
       >
-        <div className="viewer-frame">
+        <div className="viewer-frame" onClick={(e) => e.target === e.currentTarget && dialog.current?.close()}>
           <Image key={shot.src} src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes="90vw" />
         </div>
         <div className="viewer-bar">
-          <p aria-live="polite">{shot.alt}</p>
+          <p aria-live="polite">
+            {shot.alt}
+            {shots.length > 1 && <span className="viewer-count">{index + 1} of {shots.length}</span>}
+          </p>
           {shots.length > 1 && (
             <>
               <button type="button" onClick={() => step(-1)} aria-label="Previous image"><ChevronLeft aria-hidden /></button>
@@ -52,6 +67,6 @@ export default function Gallery({ title, shots }: { title: string; shots: readon
           <button type="button" onClick={() => dialog.current?.close()} aria-label="Close"><X aria-hidden /></button>
         </div>
       </dialog>
-    </>
+    </div>
   );
 }

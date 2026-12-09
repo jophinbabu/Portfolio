@@ -8,13 +8,6 @@ const { bloodlink, roadguard, tataTrading, bigChat } = portfolioAssets.projects;
 
 const experience = [
   {
-    role: "Software Developer",
-    place: "Jescon Technologies, Thrissur",
-    dates: "Jul 2025 to Oct 2026",
-    detail:
-      "Built the interfaces for two live systems at Amala Hospital, BloodLink and an HR system for attendance, shifts, rosters, salaries and leave, used daily by more than 1,000 employees.",
-  },
-  {
     role: "Python Full Stack Intern",
     place: "Inmakes Infotech, remote",
     dates: "May to Jul 2025",
@@ -72,6 +65,10 @@ export default function Home() {
           <div className="hero-photo">
             <Image src="/profile.jpg" alt="Jophin Babu in a navy suit" fill priority sizes="(max-width: 820px) 100vw, 42vw" />
           </div>
+          <div className="hero-phones">
+            <div className="phone hero-phone hero-phone-back"><Image src="/shopchat/store.png" alt="ShopChat store" fill priority sizes="220px" /></div>
+            <div className="phone hero-phone hero-phone-front"><Image src={bloodlink[0]} alt="BloodLink app" fill priority sizes="220px" /></div>
+          </div>
         </section>
 
         <section id="work" className="work wrap" aria-labelledby="work-title">
@@ -93,10 +90,10 @@ export default function Home() {
               <div className="phone stage-phone stage-phone-a"><Image src="/shopchat/store.png" alt="A customer's view of a shop menu" fill sizes="240px" /></div>
               <div className="phone stage-phone stage-phone-b"><Image src="/shopchat/menu.png" alt="Adding a menu from a photo" fill sizes="240px" /></div>
             </div>
-            <Gallery title="ShopChat" shots={shots.shopchat} />
+            <Gallery title="ShopChat" shots={shots.shopchat} preview={[5, 6, 2]} />
           </article>
 
-          <article className="bloodlink">
+          <article id="bloodlink" className="bloodlink">
             <div className="bloodlink-copy">
               <h3>BloodLink</h3>
               <p>
@@ -109,63 +106,69 @@ export default function Home() {
                 <div><dt>Less admin work</dt><dd>30%</dd></div>
               </dl>
               <p className="stack">React Native, Spring Boot</p>
+              <Gallery title="BloodLink" shots={shots.bloodlink} />
             </div>
             <div className="phones">
-              <div className="phone"><Image src={bloodlink[3]} alt="BloodLink donation details with blood components listed" fill sizes="240px" /></div>
-              <div className="phone phone-front"><Image src={bloodlink[0]} alt="BloodLink sign-in screen" fill sizes="280px" /></div>
-              <div className="phone"><Image src={bloodlink[1]} alt="BloodLink component separation record" fill sizes="240px" /></div>
+              <div className="phone phone-front"><Image src={bloodlink[0]} alt="BloodLink sign-in screen" fill sizes="320px" /></div>
+              <div className="phone"><Image src={bloodlink[1]} alt="BloodLink component separation record" fill sizes="280px" /></div>
             </div>
-            <Gallery title="BloodLink" shots={shots.bloodlink} />
           </article>
 
-          <article className="bloodlink hr">
-            <div className="phones">
-              <div className="phone"><Image src="/hr/roster.png" alt="Duty rosters by department" fill sizes="240px" /></div>
-              <div className="phone phone-front"><Image src="/hr/dashboard.png" alt="Attendance dashboard for the whole hospital" fill sizes="280px" /></div>
-              <div className="phone"><Image src="/hr/home.png" alt="HR app home screen with its modules" fill sizes="240px" /></div>
+          <article id="hr" className="hr">
+            <div className="hr-stage">
+              <div className="phone hr-phone"><Image src="/hr/home.png" alt="HR app home screen with its modules" fill sizes="320px" /></div>
+              <Image className="hr-detail hr-detail-trend" src="/hr/detail-trend.png" alt="Attendance trend rising from 72% to 84% over a week" width={636} height={362} sizes="420px" />
+              <Image className="hr-detail hr-detail-count" src="/hr/detail-count.png" alt="Daily attendance count, with more than 1,000 people present each day" width={636} height={346} sizes="420px" />
             </div>
-            <div className="bloodlink-copy">
+            <div className="hr-copy">
               <h3>Hospital HR app</h3>
               <p>
                 Runs the working day at Amala Hospital. Staff punch in from their phones, managers plan shifts
                 and duty rosters, and HR handles hiring, leave, salaries and reports.
               </p>
-              <dl className="facts">
-                <div><dt>Employees using it daily</dt><dd>1,000+</dd></div>
-              </dl>
-              <p className="stack">React Native, REST APIs, built at Jescon Technologies</p>
+              <p className="stack">React Native, REST APIs</p>
+              <Gallery title="Hospital HR app" shots={shots.hr} />
             </div>
-            <Gallery title="Hospital HR app" shots={shots.hr} />
           </article>
 
           <article className="roadguard">
             <div className="road-photo">
-              <Image src={roadguard[1]} alt="A road photo with a pothole outlined by the detection model" fill sizes="(max-width: 820px) 100vw, 45vw" />
+              <Image src="/roadguard-photo.jpg" alt="" fill sizes="(max-width: 820px) 100vw, 42vw" />
+              <Image className="road-detected" src={roadguard[1]} alt="A broken road with the damage outlined by the detection model" fill sizes="(max-width: 820px) 100vw, 42vw" />
+              <span className="road-scan" aria-hidden />
             </div>
             <div className="roadguard-copy">
               <h3>RoadGuard AI</h3>
               <p>
                 A phone mounted in a vehicle photographs the road. A YOLOv8 model I trained on 500 hand-labelled
-                images finds the damage, and each defect appears on a live map with its GPS position. Tested on real roads in Thrissur.
+                images finds the damage, and each defect appears on a live map with its GPS position.
+                Tested on real roads in Thrissur.
               </p>
               <p className="stack">YOLOv8, FastAPI, React, Docker, AWS</p>
-              <p><External href="https://github.com/jophinbabu/RoadGuard-AI">View RoadGuard AI code</External></p>
-              <Gallery title="RoadGuard AI" shots={shots.roadguard} />
+              <div className="road-map">
+                <Image src={roadguard[2]} alt="RoadGuard dashboard with 33 confirmed defects beside a map" fill sizes="(max-width: 820px) 100vw, 50vw" />
+              </div>
+              <div className="panel-actions">
+                <Gallery title="RoadGuard AI" shots={shots.roadguard} />
+                <External href="https://github.com/jophinbabu/RoadGuard-AI">View RoadGuard AI code</External>
+              </div>
             </div>
           </article>
 
           <div className="pair">
             <article>
               <div className="shot shot-chat">
-                <Image src={bigChat[1]} alt="A conversation open in BigChat" fill sizes="(max-width: 820px) 100vw, 50vw" />
+                <Image src={bigChat[2]} alt="BigChat sign-in page" fill sizes="(max-width: 820px) 100vw, 50vw" />
               </div>
               <h3>BigChat</h3>
               <p>
                 Encrypted messaging with video calls, a shared canvas and multiplayer games, all synced in real time.
               </p>
               <p className="stack">React, Node.js, Socket.io, WebRTC</p>
-              <p><External href="https://github.com/jophinbabu/bigchat-frontend">View BigChat code</External></p>
-              <Gallery title="BigChat" shots={shots.bigchat} />
+              <div className="panel-actions">
+                <Gallery title="BigChat" shots={shots.bigchat} />
+                <External href="https://github.com/jophinbabu/bigchat-frontend">View BigChat code</External>
+              </div>
             </article>
             <article>
               <div className="shot shot-trading">
@@ -176,8 +179,10 @@ export default function Home() {
                 Trading signals for the Indian stock market from a LightGBM model trained on 33 technical indicators.
               </p>
               <p className="stack">Python, LightGBM, FastAPI, React</p>
-              <p><External href="https://tatasteel-ai-prediciton-model.vercel.app">Open Tata Trading AI</External></p>
-              <Gallery title="Tata Trading AI" shots={shots.trading} />
+              <div className="panel-actions">
+                <Gallery title="Tata Trading AI" shots={shots.trading} />
+                <External href="https://tatasteel-ai-prediciton-model.vercel.app">Open Tata Trading AI</External>
+              </div>
             </article>
           </div>
 
@@ -202,34 +207,42 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="experience" className="experience">
-          <div className="wrap experience-grid">
-            <div>
-              <h2>Experience</h2>
-              <ol className="jobs">
-                {experience.map((job) => (
-                  <li key={job.role}>
-                    <p className="job-dates">{job.dates}</p>
-                    <div>
-                      <h3>{job.role}</h3>
-                      <p className="job-place">{job.place}</p>
-                      {job.detail && <p>{job.detail}</p>}
-                    </div>
-                  </li>
-                ))}
-              </ol>
+        <section id="experience" className="experience" aria-labelledby="experience-title">
+          <div className="wrap">
+            <h2 id="experience-title">Experience</h2>
+            <div className="lead-job">
+              <div>
+                <p className="job-dates">Jul 2025 to Oct 2026</p>
+                <h3>Software Developer, Jescon Technologies</h3>
+                <p>
+                  Built the interfaces for two live systems at Amala Hospital:{" "}
+                  <a href="#bloodlink">BloodLink</a>, its blood bank, and the <a href="#hr">HR app</a> for
+                  attendance, shifts, rosters, salaries and leave. Turned clinical workflows and Figma
+                  wireframes into React and React Native screens, and worked with hospital staff to test and
+                  fix each release.
+                </p>
+              </div>
+              <p className="lead-figure"><strong>1,000+</strong> hospital employees use them every day</p>
             </div>
-            <div>
-              <h2>Skills</h2>
-              <dl className="skills">
-                {skills.map(([area, list]) => (
-                  <div key={area}>
-                    <dt>{area}</dt>
-                    <dd>{list}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
+            <ol className="jobs">
+              {experience.map((job) => (
+                <li key={job.role}>
+                  <p className="job-dates">{job.dates}</p>
+                  <h3>{job.role}</h3>
+                  <p className="job-place">{job.place}</p>
+                  {job.detail && <p>{job.detail}</p>}
+                </li>
+              ))}
+            </ol>
+            <h2 className="skills-title">Skills</h2>
+            <dl className="skills">
+              {skills.map(([area, list]) => (
+                <div key={area}>
+                  <dt>{area}</dt>
+                  <dd>{list}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </section>
       </main>
