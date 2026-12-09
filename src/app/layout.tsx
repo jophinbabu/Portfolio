@@ -27,15 +27,9 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#123d2e" };
 
-// Applies a saved dark theme before first paint so the page doesn't flash.
-const themeScript = `try{if(localStorage.getItem("portfolio-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}`;
-
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
+    <html lang="en" data-scroll-behavior="smooth">
       <body>
         <a className="skip-link" href="#main">Skip to content</a>
         <Navigation />

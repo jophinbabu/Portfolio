@@ -13,15 +13,10 @@ const LINKS = [
 export default function Navigation() {
   const [open, setOpen] = useState(false);
 
+  // Every visit starts in light mode, so the choice is not saved.
   const toggleTheme = () => {
     const root = document.documentElement;
-    const next = root.dataset.theme === "dark" ? "light" : "dark";
-    root.dataset.theme = next;
-    try {
-      localStorage.setItem("portfolio-theme", next);
-    } catch {
-      // Storage can be blocked; the theme still changes for this visit.
-    }
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
   };
 
   return (
