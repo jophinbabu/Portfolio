@@ -18,7 +18,7 @@ export function getPortfolioAsset(path: string) {
 
 export const portfolioAssets = {
   heroVideo: getPortfolioAsset("hero/hero-bg.mp4"),
-  resume: getPortfolioAsset("documents/resume.pdf"),
+  resume: "/resume.pdf",
   heroProfile: getPortfolioAsset("hero/profile.jpg"),
   projects: {
     bloodlink: [

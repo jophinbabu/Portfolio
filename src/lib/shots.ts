@@ -20,6 +20,18 @@ export const shots = {
     { src: bloodlink[2], alt: "Donor statistics report, personal details blurred", width: 478, height: 1024 },
     { src: bloodlink[4], alt: "Donor question report, personal details blurred", width: 639, height: 1024 },
   ],
+  hr: [
+    { src: "/hr/home.png", alt: "HR app home screen with its modules", width: 720, height: 1528 },
+    { src: "/hr/dashboard.png", alt: "Attendance dashboard for the whole hospital", width: 720, height: 1528 },
+    { src: "/hr/roster.png", alt: "Duty rosters by department", width: 720, height: 1528 },
+    { src: "/hr/attendance.png", alt: "Attendance trend over seven days", width: 720, height: 1528 },
+    { src: "/hr/shifts.png", alt: "Attendance by shift", width: 720, height: 1528 },
+    { src: "/hr/shift-creation.png", alt: "Setting up shifts", width: 720, height: 1528 },
+    { src: "/hr/recruitment.png", alt: "Recruitment report from request to selection", width: 720, height: 1528 },
+    { src: "/hr/summary.png", alt: "Shift and attendance summary report", width: 720, height: 1116 },
+    { src: "/hr/departments.png", alt: "Attendance report by department", width: 608, height: 786 },
+    { src: "/hr/duty-log.png", alt: "Employee duty log, personal details blurred", width: 720, height: 1528 },
+  ],
   roadguard: [
     { src: roadguard[1], alt: "A long stretch of broken road found by the model", width: 764, height: 1024 },
     { src: roadguard[0], alt: "Two defects found in one photo", width: 597, height: 800 },

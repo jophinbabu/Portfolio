@@ -118,6 +118,26 @@ export default function Home() {
             <Gallery title="BloodLink" shots={shots.bloodlink} />
           </article>
 
+          <article className="bloodlink hr">
+            <div className="phones">
+              <div className="phone"><Image src="/hr/roster.png" alt="Duty rosters by department" fill sizes="240px" /></div>
+              <div className="phone phone-front"><Image src="/hr/dashboard.png" alt="Attendance dashboard for the whole hospital" fill sizes="280px" /></div>
+              <div className="phone"><Image src="/hr/home.png" alt="HR app home screen with its modules" fill sizes="240px" /></div>
+            </div>
+            <div className="bloodlink-copy">
+              <h3>Hospital HR app</h3>
+              <p>
+                Runs the working day at Amala Hospital. Staff punch in from their phones, managers plan shifts
+                and duty rosters, and HR handles hiring, leave, salaries and reports.
+              </p>
+              <dl className="facts">
+                <div><dt>Employees using it daily</dt><dd>1,000+</dd></div>
+              </dl>
+              <p className="stack">React Native, REST APIs, built at Jescon Technologies</p>
+            </div>
+            <Gallery title="Hospital HR app" shots={shots.hr} />
+          </article>
+
           <article className="roadguard">
             <div className="road-photo">
               <Image src={roadguard[1]} alt="A road photo with a pothole outlined by the detection model" fill sizes="(max-width: 820px) 100vw, 45vw" />
