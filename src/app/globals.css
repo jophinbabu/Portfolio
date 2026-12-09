@@ -257,8 +257,8 @@ html[data-theme="dark"] .icon-sun { display: block; }
   /* Scrolling past RoadGuard scans the photo and reveals what the model found. */
   @supports (animation-timeline: view()) {
     .road-photo { view-timeline: --road; }
-    .road-detected { animation: detect linear both; animation-timeline: --road; animation-range: cover 30% cover 58%; }
-    .road-scan { display: block; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: #ff3df2; box-shadow: 0 0 18px 4px rgb(255 61 242 / .55); animation: scan linear both; animation-timeline: --road; animation-range: cover 30% cover 58%; }
+    .road-detected { animation: detect linear both; animation-timeline: --road; animation-range: cover 22% cover 46%; }
+    .road-scan { display: block; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: #ff3df2; box-shadow: 0 0 18px 4px rgb(255 61 242 / .55); animation: scan linear both; animation-timeline: --road; animation-range: cover 22% cover 46%; }
     @keyframes detect { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
     @keyframes scan { from { top: 0; opacity: 1; } 98% { opacity: 1; } to { top: 100%; opacity: 0; } }
   }
