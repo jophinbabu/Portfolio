@@ -90,7 +90,11 @@ export default function Home() {
               <div className="phone stage-phone stage-phone-a"><Image src="/shopchat/store.png" alt="A customer's view of a shop menu" fill sizes="240px" /></div>
               <div className="phone stage-phone stage-phone-b"><Image src="/shopchat/menu.png" alt="Adding a menu from a photo" fill sizes="240px" /></div>
             </div>
-            <Gallery title="ShopChat" shots={shots.shopchat} preview={[5, 6, 2]} />
+            <Gallery title="ShopChat" shots={shots.shopchat} preview={[5, 6, 2]}>
+              <a className="button button-solid" href="https://shopchat-btub.onrender.com" target="_blank" rel="noopener noreferrer">
+                Open ShopChat
+              </a>
+            </Gallery>
           </article>
 
           <article id="bloodlink" className="bloodlink">

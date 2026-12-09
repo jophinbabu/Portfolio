@@ -11,9 +11,11 @@ type Props = {
   shots: readonly Shot[];
   /** Positions in `shots` to show as large previews beside the button. */
   preview?: readonly number[];
+  /** Links to show beside the button. */
+  children?: React.ReactNode;
 };
 
-export default function Gallery({ title, shots, preview = [] }: Props) {
+export default function Gallery({ title, shots, preview = [], children }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState(0);
   const step = (by: number) => setIndex((i) => (i + by + shots.length) % shots.length);
@@ -37,10 +39,13 @@ export default function Gallery({ title, shots, preview = [] }: Props) {
           ))}
         </ul>
       )}
-      <button type="button" className="button button-view" onClick={() => open(0)} aria-label={`View ${title} screenshots`}>
-        <Expand size={18} aria-hidden />
-        {shots.length > 1 ? `View all ${shots.length} images` : "View full image"}
-      </button>
+      <div className="gallery-actions">
+        {children}
+        <button type="button" className="button button-view" onClick={() => open(0)} aria-label={`View ${title} screenshots`}>
+          <Expand size={18} aria-hidden />
+          {shots.length > 1 ? `View all ${shots.length} images` : "View full image"}
+        </button>
+      </div>
       <dialog
         ref={dialog}
         className="viewer"
