@@ -120,6 +120,11 @@ html[data-theme="dark"] .icon-sun { display: block; }
 .stack + p { margin-top: .75rem; }
 
 .shopchat { background: var(--shop); color: var(--shop-ink); border-radius: 16px; overflow: hidden; padding: clamp(1.75rem, 4vw, 3.5rem); margin-bottom: clamp(2rem, 4vw, 3rem); }
+/* The "Open ShopChat" link covers the whole panel; the image buttons sit above it. */
+.shopchat { position: relative; }
+.shopchat .button-solid::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
+.shopchat .previews button, .shopchat .button-view { position: relative; z-index: 3; }
+.shopchat:has(.button-solid:hover) .window { outline: 4px solid var(--shop-ink); }
 .shopchat-copy { display: grid; grid-template-columns: 4fr 7fr; column-gap: 2rem; align-items: start; }
 .shopchat-copy h3.h3, .shopchat h3 { font-size: clamp(2.5rem, 5vw, 4rem); letter-spacing: -0.035em; grid-row: span 2; }
 .shopchat .stack { color: var(--shop-muted); }
