@@ -2,6 +2,7 @@ import "@fontsource-variable/schibsted-grotesk";
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/react";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import Navigation from "@/components/Navigation";
 
 const title = "Jophin Babu | Frontend Developer, React and Next.js";
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {children}
         <Analytics />
       </body>
+      <GoogleAnalytics gaId="G-MFV8LZK6L4" />
     </html>
   );
 }
