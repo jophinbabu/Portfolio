@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/" },
+  verification: { google: "c7_fJiu7wfwL-eQShLCz7myTnPmbaRNumAjvwHCIKy0" },
   icons: { icon: "/logo.svg", apple: "/logo.svg" },
   openGraph: {
     title,
