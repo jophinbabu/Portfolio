@@ -1,6 +1,7 @@
 import Image from "next/image";
 import ContactForm from "@/components/ContactForm";
 import Gallery from "@/components/Gallery";
+import TrackedLink from "@/components/TrackedLink";
 import { portfolioAssets } from "@/lib/portfolioAssets";
 import { shots } from "@/lib/shots";
 
@@ -35,6 +36,21 @@ const skills = [
   ["Languages", "English, Malayalam, Tamil"],
 ];
 
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Jophin Babu",
+  url: "https://jophinbabu.in",
+  image: "https://jophinbabu.in/profile.jpg",
+  jobTitle: "Frontend Developer",
+  description:
+    "Frontend developer working in React, Next.js and React Native. Built BloodLink and the HR app used by more than 1,000 staff at Amala Hospital.",
+  address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressCountry: "IN" },
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Christ College of Engineering, Irinjalakuda" },
+  knowsAbout: ["React", "Next.js", "React Native", "TypeScript", "Node.js", "Python", "FastAPI"],
+  sameAs: ["https://www.linkedin.com/in/jophinbabu007", "https://github.com/jophinbabu"],
+};
+
 function External({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <a className="text-link" href={href} target="_blank" rel="noopener noreferrer">
@@ -46,6 +62,10 @@ function External({ href, children }: { href: string; children: React.ReactNode 
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema).replace(/</g, "\\u003c") }}
+      />
       <main id="main">
         <section className="hero">
           <div className="hero-copy">
@@ -257,10 +277,10 @@ export default function Home() {
             <h2>Let&apos;s talk</h2>
             <p>I&apos;m looking for frontend and full-stack roles, in Dubai or remote, and can start immediately.</p>
             <ul className="contact-links">
-              <li><a href="mailto:jophin735@gmail.com">jophin735@gmail.com</a></li>
-              <li><a href="https://wa.me/917356066391" target="_blank" rel="noopener noreferrer">WhatsApp +91 73560 66391</a></li>
-              <li><a href="https://www.linkedin.com/in/jophinbabu007" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-              <li><a href="https://github.com/jophinbabu" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+              <li><TrackedLink event="contact_email" href="mailto:jophin735@gmail.com">jophin735@gmail.com</TrackedLink></li>
+              <li><TrackedLink event="contact_whatsapp" href="https://wa.me/917356066391" target="_blank" rel="noopener noreferrer">WhatsApp +91 73560 66391</TrackedLink></li>
+              <li><TrackedLink event="contact_linkedin" href="https://www.linkedin.com/in/jophinbabu007" target="_blank" rel="noopener noreferrer">LinkedIn</TrackedLink></li>
+              <li><TrackedLink event="contact_github" href="https://github.com/jophinbabu" target="_blank" rel="noopener noreferrer">GitHub</TrackedLink></li>
             </ul>
           </div>
           <ContactForm />

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import emailjs from "@emailjs/browser";
+import { sendGAEvent } from "@next/third-parties/google";
 
 const EMPTY = { name: "", email: "", message: "" };
 
@@ -23,6 +24,7 @@ export default function ContactForm() {
         process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || "public_key_placeholder"
       );
       setStatus("sent");
+      sendGAEvent("event", "generate_lead", { method: "contact_form" });
       setForm(EMPTY);
     } catch (error) {
       console.error("Failed to send email:", error);
@@ -52,7 +54,10 @@ export default function ContactForm() {
         {status === "error" && (
           <>
             Your message didn&apos;t send. Email me at{" "}
-            <a href="mailto:jophin735@gmail.com">jophin735@gmail.com</a> instead.
+            <a href="mailto:jophin735@gmail.com" onClick={() => sendGAEvent("event", "contact_email", { link_url: "mailto:jophin735@gmail.com" })}>
+              jophin735@gmail.com
+            </a>{" "}
+            instead.
           </>
         )}
       </p>
