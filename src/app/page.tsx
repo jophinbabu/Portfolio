@@ -67,34 +67,56 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema).replace(/</g, "\\u003c") }}
       />
       <main id="main">
-        <section className="hero">
+        <section className="hero wrap" aria-labelledby="hero-title">
           <div className="hero-copy">
-            <h1>Jophin Babu builds apps for hospitals, shops and roads.</h1>
-            <p>
-              I&apos;m a frontend developer working in React, Next.js and React Native. More than 1,000 people
-              at Amala Hospital use systems I helped build, every day.
+            <p className="status"><span className="status-dot" aria-hidden />Available for work</p>
+            <h1 id="hero-title">Jophin<br />Babu<span className="accent-dot">.</span></h1>
+            <p className="hero-lede">
+              Frontend developer building web and mobile apps with React, Next.js and React Native. More than
+              1,000 people at Amala Hospital use systems I helped build, every day.
             </p>
             <div className="button-row">
-              <a className="button button-primary" href="#work">See my work</a>
-              <a className="button button-quiet" href={portfolioAssets.resume} target="_blank" rel="noopener noreferrer">
-                Download resume
+              <a className="pill pill-dark" href="#work">View work <span aria-hidden>↓</span></a>
+              <a className="arrow-link" href={portfolioAssets.resume} target="_blank" rel="noopener noreferrer">
+                Résumé <span aria-hidden>↗</span>
               </a>
             </div>
-            <p className="hero-note">Available now. Based in Bengaluru and moving to Dubai.</p>
           </div>
-          <div className="hero-photo">
-            <Image src="/profile.jpg" alt="Jophin Babu in a navy suit" fill priority sizes="(max-width: 820px) 100vw, 42vw" />
-          </div>
-          <div className="hero-phones">
-            <div className="phone hero-phone hero-phone-back"><Image src="/shopchat/store.png" alt="ShopChat store" fill priority sizes="220px" /></div>
-            <div className="phone hero-phone hero-phone-front"><Image src={bloodlink[0]} alt="BloodLink app" fill priority sizes="220px" /></div>
+          <div className="hero-art" aria-hidden>
+            <span className="sun" />
+            <svg className="orbit" viewBox="0 0 400 140"><ellipse cx="200" cy="70" rx="196" ry="56" /></svg>
+            <svg className="spark" viewBox="0 0 24 24"><path d="M12 0c.8 6.4 5.6 11.2 12 12-6.4.8-11.2 5.6-12 12-.8-6.4-5.6-11.2-12-12C6.4 11.2 11.2 6.4 12 0z" /></svg>
+            <Image className="cutout" src="/profile-cutout.png" alt="" width={751} height={1200} priority sizes="(max-width: 820px) 80vw, 440px" />
           </div>
         </section>
 
-        <section id="work" className="work wrap" aria-labelledby="work-title">
-          <h2 id="work-title">Selected work</h2>
+        <section className="selected wrap" aria-labelledby="selected-title">
+          <div className="selected-head">
+            <h2 id="selected-title">Selected work<sup>(03)</sup></h2>
+            <a className="arrow-link" href="#work">All projects <span aria-hidden>↗</span></a>
+          </div>
+          <ul className="cards">
+            {[
+              { href: "#bloodlink", title: "BloodLink", tone: "tone-blue", img: bloodlink[0], alt: "BloodLink sign-in screen" },
+              { href: "#hr", title: "Hospital HR", tone: "tone-lilac", img: "/hr/home.png", alt: "Hospital HR app home screen" },
+              { href: "#shopchat", title: "ShopChat", tone: "tone-peach", img: "/shopchat/store.png", alt: "A shop's ordering page in ShopChat" },
+            ].map((c) => (
+              <li key={c.title}>
+                <a className={`card ${c.tone}`} href={c.href}>
+                  <span className="card-stage">
+                    <span className="phone card-phone"><Image src={c.img} alt={c.alt} fill sizes="200px" /></span>
+                  </span>
+                  <span className="card-title">{c.title}<span aria-hidden>↗</span></span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-          <article className="shopchat">
+        <section id="work" className="work wrap" aria-labelledby="work-title">
+          <h2 id="work-title">All projects</h2>
+
+          <article id="shopchat" className="shopchat">
             <div className="shopchat-copy">
               <h3>ShopChat</h3>
               <p>
@@ -258,7 +280,7 @@ export default function Home() {
                 </li>
               ))}
             </ol>
-            <h2 className="skills-title">Skills</h2>
+            <h2 id="about" className="skills-title">Skills</h2>
             <dl className="skills">
               {skills.map(([area, list]) => (
                 <div key={area}>

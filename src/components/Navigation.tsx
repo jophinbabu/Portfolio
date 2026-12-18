@@ -2,12 +2,11 @@
 
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { useState } from "react";
-import { portfolioAssets } from "@/lib/portfolioAssets";
 
 const LINKS = [
   ["#work", "Work"],
+  ["#about", "About"],
   ["#experience", "Experience"],
-  ["#contact", "Contact"],
 ];
 
 export default function Navigation() {
@@ -22,7 +21,7 @@ export default function Navigation() {
   return (
     <header className="site-header" onKeyDown={(e) => e.key === "Escape" && setOpen(false)}>
       <div className="wrap site-header-row">
-        <a href="#main" className="brand" onClick={() => setOpen(false)}>Jophin Babu</a>
+        <a href="#main" className="brand" aria-label="Jophin Babu, home" onClick={() => setOpen(false)}>jb<span className="accent-dot">.</span></a>
         <nav id="site-nav" aria-label="Main" className="site-nav" data-open={open}>
           {LINKS.map(([href, label]) => (
             <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>
@@ -33,9 +32,7 @@ export default function Navigation() {
             <Moon className="icon-moon" size={18} aria-hidden />
             <Sun className="icon-sun" size={18} aria-hidden />
           </button>
-          <a className="button button-primary button-small" href={portfolioAssets.resume} target="_blank" rel="noopener noreferrer">
-            Resume
-          </a>
+          <a className="pill pill-dark pill-small" href="#contact">Let&apos;s talk <span aria-hidden>↗</span></a>
           <button
             type="button"
             className="icon-button menu-button"
