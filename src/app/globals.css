@@ -95,7 +95,11 @@ html[data-theme="dark"] .pill-dark:hover { color: #111315; }
 .hero-lede { max-width: 27rem; font-size: 1.25rem; line-height: 1.45; margin-bottom: 2rem; }
 .button-row { align-items: center; gap: 1.5rem 2rem; }
 .hero-art { position: relative; align-self: end; height: min(620px, 50vw); }
-.portrait { position: absolute; left: 50%; translate: -50% 0; bottom: 0; width: auto; height: 100%; max-width: 100%; object-fit: contain; object-position: bottom right; }
+.sun { position: absolute; left: 50%; top: 52%; width: 74%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: #fd5113; }
+.orbit { position: absolute; left: 50%; top: 74%; width: 100%; translate: -50% -50%; rotate: -9deg; fill: none; stroke: var(--ink); stroke-width: 1.6; pointer-events: none; }
+.orbit-front { z-index: 2; }
+.spark { position: absolute; right: 3%; top: 59%; width: 22px; fill: var(--ink); z-index: 2; }
+.portrait { position: absolute; z-index: 1; left: 50%; translate: -50% 0; bottom: 0; width: auto; height: 100%; max-width: 100%; object-fit: contain; object-position: bottom right; }
 
 /* Selected work cards */
 .selected { padding-block: 2.75rem 2rem; }
