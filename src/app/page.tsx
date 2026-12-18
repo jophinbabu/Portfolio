@@ -2,6 +2,8 @@ import Image from "next/image";
 import ContactForm from "@/components/ContactForm";
 import Gallery from "@/components/Gallery";
 import TrackedLink from "@/components/TrackedLink";
+import Skill from "@/components/Skill";
+import OpenOnHash from "@/components/OpenOnHash";
 import { portfolioAssets } from "@/lib/portfolioAssets";
 import { shots } from "@/lib/shots";
 
@@ -27,13 +29,10 @@ const experience = [
   },
 ];
 
-const skills = [
-  ["Frontend and mobile", "React, Next.js, React Native, TypeScript, JavaScript, HTML, CSS"],
-  ["Backend and databases", "Node.js, Python, FastAPI, Django, REST APIs, WebSockets, MongoDB, SQL"],
-  ["Cloud and DevOps", "AWS EC2, Docker, GitHub Actions"],
-  ["Testing and tools", "pytest, code reviews, Figma, Git, Claude Code"],
-  ["Certifications", "GitHub Actions for CI/CD (LinkedIn Learning, 2026), Python Full Stack Development (Inmakes, 2025)"],
-  ["Languages", "English, Malayalam, Tamil"],
+const skillGroups: [string, string[]][] = [
+  ["Frontend and mobile", ["React", "Next.js", "React Native", "TypeScript", "JavaScript", "HTML", "CSS"]],
+  ["Backend and databases", ["Node.js", "Python", "FastAPI", "Django", "REST APIs", "WebSockets", "MongoDB", "SQL"]],
+  ["Cloud and tools", ["AWS EC2", "Docker", "GitHub Actions", "pytest", "Figma", "Git", "Claude Code"]],
 ];
 
 const personSchema = {
@@ -66,10 +65,11 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema).replace(/</g, "\\u003c") }}
       />
+      <OpenOnHash />
       <main id="main">
         <section className="hero wrap" aria-labelledby="hero-title">
           <div className="hero-copy">
-            <p className="status">Open to work in Bengaluru, Kochi and Dubai</p>
+            <p className="status">Open to work in Bengaluru, Kochi and the UAE</p>
             <h1 id="hero-title"><span className="line"><span>Jophin</span></span><span className="line"><span>Babu</span></span></h1>
             <p className="hero-lede">
               Software engineer building web and mobile apps. Systems I built are used daily by 1,000+ staff
@@ -80,7 +80,6 @@ export default function Home() {
               <a className="arrow-link" href={portfolioAssets.resume} target="_blank" rel="noopener noreferrer">
                 Download résumé
               </a>
-              <a className="arrow-link" href="mailto:jophin735@gmail.com">jophin735@gmail.com</a>
             </div>
           </div>
           <div className="hero-art" aria-hidden>
@@ -106,7 +105,7 @@ export default function Home() {
               <li key={c.title}>
                 <a className="card" href={c.href}>
                   <span className="card-stage"><Image src={c.img} alt={c.alt} fill sizes="(max-width: 820px) 92vw, 400px" /></span>
-                  <span className="card-title">{c.title}</span>
+                  <span className="card-title">{c.title}<svg className="card-arrow" viewBox="0 0 24 24" aria-hidden><path d="M7 17 17 7M8 7h9v9" /></svg></span>
                   <span className="card-note">{c.note}</span>
                 </a>
               </li>
@@ -117,7 +116,9 @@ export default function Home() {
         <section id="work" className="work wrap" aria-labelledby="work-title">
           <h2 id="work-title">All projects</h2>
 
-          <article id="shopchat" className="shopchat">
+          <details id="shopchat" className="project-details">
+            <summary><span className="sum-title">ShopChat</span><span className="sum-note">WhatsApp ordering for small shops</span><span className="sum-toggle" aria-hidden /></summary>
+            <article className="shopchat">
             <div className="shopchat-copy">
               <h3>ShopChat</h3>
               <p>
@@ -139,8 +140,11 @@ export default function Home() {
               </a>
             </Gallery>
           </article>
+          </details>
 
-          <article id="bloodlink" className="bloodlink">
+          <details id="bloodlink" className="project-details">
+            <summary><span className="sum-title">BloodLink</span><span className="sum-note">Blood bank system at Amala Hospital</span><span className="sum-toggle" aria-hidden /></summary>
+            <article className="bloodlink">
             <div className="bloodlink-copy">
               <h3>BloodLink</h3>
               <p>
@@ -160,8 +164,11 @@ export default function Home() {
               <div className="phone"><Image src={bloodlink[1]} alt="BloodLink component separation record" fill sizes="280px" /></div>
             </div>
           </article>
+          </details>
 
-          <article id="hr" className="hr">
+          <details id="hr" className="project-details">
+            <summary><span className="sum-title">Hospital HR app</span><span className="sum-note">Attendance, shifts and leave for 1,000+ staff</span><span className="sum-toggle" aria-hidden /></summary>
+            <article className="hr">
             <div className="hr-stage">
               <div className="phone hr-phone"><Image src="/hr/home.png" alt="HR app home screen with its modules" fill sizes="320px" /></div>
               <Image className="hr-detail hr-detail-trend" src="/hr/detail-trend.png" alt="Attendance trend rising from 72% to 84% over a week" width={636} height={362} sizes="420px" />
@@ -177,6 +184,7 @@ export default function Home() {
               <Gallery title="Hospital HR app" shots={shots.hr} />
             </div>
           </article>
+          </details>
 
           <article className="roadguard">
             <div className="road-photo">
@@ -254,6 +262,41 @@ export default function Home() {
           </div>
         </section>
 
+        <section id="about" className="about wrap" aria-labelledby="about-title">
+          <h2 id="about-title">About</h2>
+          <div className="about-grid">
+            <div className="about-copy">
+              <p>
+                I&apos;m a software engineer from Thrissur, Kerala, now based in Bengaluru. I finished my B.Tech in
+                Computer Science at Christ College of Engineering in 2025, then spent over a year at Jescon
+                Technologies building the mobile apps behind Amala Hospital&apos;s blood bank and HR.
+              </p>
+              <p>
+                Most of what I build is used by people at work: staff punching in for a shift, a blood bank
+                tracking every unit, a shop owner getting an order on WhatsApp. Lately I&apos;ve been adding AI to
+                that, from a YOLOv8 model that finds potholes to a Gemini assistant that answers questions from PDFs.
+              </p>
+              <p>I speak English, Malayalam and Tamil, and I&apos;m open to roles in Bengaluru, Kochi and the UAE.</p>
+            </div>
+            <div className="about-skills">
+              {skillGroups.map(([area, items]) => (
+                <div key={area}>
+                  <h3>{area}</h3>
+                  <ul className="skill-list">{items.map((n) => <Skill key={n} name={n} />)}</ul>
+                </div>
+              ))}
+              <div>
+                <h3>Certifications</h3>
+                <ul className="cert-list">
+                  <li><a href="https://www.hackerrank.com/certificates/a3a8efbd4368" target="_blank" rel="noopener noreferrer">Java (Basic), HackerRank, 2026</a></li>
+                  <li>GitHub Actions for CI/CD, LinkedIn Learning, 2026</li>
+                  <li>Python Full Stack Development, Inmakes, 2025</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section id="experience" className="experience" aria-labelledby="experience-title">
           <div className="wrap">
             <h2 id="experience-title">Experience</h2>
@@ -281,15 +324,7 @@ export default function Home() {
                 </li>
               ))}
             </ol>
-            <h2 id="about" className="skills-title">Skills</h2>
-            <dl className="skills">
-              {skills.map(([area, list]) => (
-                <div key={area}>
-                  <dt>{area}</dt>
-                  <dd>{list}</dd>
-                </div>
-              ))}
-            </dl>
+
           </div>
         </section>
       </main>
@@ -298,7 +333,7 @@ export default function Home() {
         <div className="wrap contact-grid">
           <div>
             <h2>Let&apos;s talk</h2>
-            <p>I&apos;m looking for frontend and full-stack roles, in Dubai or remote, and can start immediately.</p>
+            <p>I&apos;m looking for frontend and full-stack roles, in Bengaluru, Kochi or the UAE, or remote, and can start immediately.</p>
             <ul className="contact-links">
               <li><TrackedLink event="contact_email" href="mailto:jophin735@gmail.com">jophin735@gmail.com</TrackedLink></li>
               <li><TrackedLink event="contact_whatsapp" href="https://wa.me/917356066391" target="_blank" rel="noopener noreferrer">WhatsApp +91 73560 66391</TrackedLink></li>
