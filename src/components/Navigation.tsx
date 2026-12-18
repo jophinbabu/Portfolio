@@ -21,7 +21,7 @@ export default function Navigation() {
   return (
     <header className="site-header" onKeyDown={(e) => e.key === "Escape" && setOpen(false)}>
       <div className="wrap site-header-row">
-        <a href="#main" className="brand" aria-label="Jophin Babu, home" onClick={() => setOpen(false)}>jb<span className="accent-dot">.</span></a>
+        <a href="#main" className="brand" aria-label="Jophin Babu, home" onClick={() => setOpen(false)}>jb</a>
         <nav id="site-nav" aria-label="Main" className="site-nav" data-open={open}>
           {LINKS.map(([href, label]) => (
             <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>

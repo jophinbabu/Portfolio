@@ -69,8 +69,8 @@ export default function Home() {
       <main id="main">
         <section className="hero wrap" aria-labelledby="hero-title">
           <div className="hero-copy">
-            <p className="status"><span className="status-dot" aria-hidden />Open to work in Bengaluru, Kochi and Dubai</p>
-            <h1 id="hero-title">Jophin<br />Babu<span className="accent-dot">.</span></h1>
+            <p className="status">Open to work in Bengaluru, Kochi and Dubai</p>
+            <h1 id="hero-title">Jophin<br />Babu</h1>
             <p className="hero-lede">
               Frontend developer building web and mobile apps with React, Next.js and React Native. More than
               1,000 people at Amala Hospital use systems I helped build, every day.
@@ -83,8 +83,7 @@ export default function Home() {
             </div>
           </div>
           <div className="hero-art" aria-hidden>
-            <span className="sun" />
-            <Image className="cutout" src="/profile-cutout.png" alt="" width={1000} height={988} priority sizes="(max-width: 820px) 80vw, 440px" />
+            <Image className="portrait" src="/portrait.png" alt="" width={1000} height={1000} priority sizes="(max-width: 820px) 90vw, 560px" />
           </div>
         </section>
 

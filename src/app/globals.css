@@ -1,16 +1,15 @@
 :root {
   color-scheme: only light;
   --palm: #16181b;
-  --palm-text: #cfd5dc;
-  --mango: #9cc0f0;
-  --accent: #0e3b78;
-  --live: #1e8e5a;
-  --bg: #f5f6f3;
-  --panel: #eceee9;
+  --palm-text: #c9ced4;
+  --mango: #ffffff;
+  --accent: #16181b;
+  --bg: #ffffff;
+  --panel: #f3f4f2;
   --ink: #16181b;
   --muted: #5b6168;
-  --line: #d9dcd6;
-  --link: #0e3b78;
+  --line: #e2e4e0;
+  --link: #16181b;
   --shop: #f6cdb4;
   --shop-ink: #141312;
   --shop-muted: #5a3a28;
@@ -22,13 +21,13 @@
 html[data-theme="dark"] {
   color-scheme: dark;
   --palm: #1b1e22;
-  --accent: #6f9fe0;
+  --accent: #eef1f4;
   --bg: #111315;
   --panel: #1a1d20;
   --ink: #eef1f4;
   --muted: #a3aab2;
   --line: #2b2f34;
-  --link: #9cc0f0;
+  --link: #ffffff;
   --shop: #5c430d;
   --shop-ink: #fff3d3;
   --shop-muted: #ecd69b;
@@ -80,26 +79,23 @@ html[data-theme="dark"] .icon-sun { display: block; }
 .text-link:hover { text-decoration-thickness: 3px; }
 
 /* Hero */
-.accent-dot { color: var(--accent); }
 .brand { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.06em; }
 .site-header { border-bottom: 1px solid var(--line); }
 .pill { display: inline-flex; align-items: center; gap: .5rem; min-height: 50px; padding: .7rem 1.4rem; border-radius: 999px; font: 600 1.0625rem/1.2 var(--font); text-decoration: none; }
 .pill-dark { background: var(--ink); color: var(--bg); }
-.pill-dark:hover { background: var(--accent); color: #fff; }
+.pill-dark:hover { background: #3a3e44; color: #fff; }
 html[data-theme="dark"] .pill-dark:hover { color: #111315; }
 .pill-small { min-height: 42px; padding: .45rem 1.1rem; font-size: .975rem; }
 .arrow-link { display: inline-flex; white-space: nowrap; gap: .4rem; font-weight: 600; text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 1.5px; }
-.arrow-link:hover { color: var(--link); }
+.arrow-link:hover { text-decoration-thickness: 3px; }
 .hero { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 2rem; min-height: min(640px, calc(100svh - 68px)); border-bottom: 1px solid var(--line); }
 .hero-copy { padding-block: 3.5rem; }
-.status { display: flex; align-items: flex-start; gap: .6rem; font-size: 1.0625rem; font-weight: 500; color: var(--muted); }
-.status-dot { flex: none; margin-top: .5em; width: 10px; height: 10px; border-radius: 50%; background: var(--live); box-shadow: 0 0 0 4px color-mix(in srgb, var(--live) 22%, transparent); }
+.status { font-size: 1.0625rem; font-weight: 500; color: var(--muted); }
 .hero h1 { margin: 1.25rem 0 1.5rem; font-size: clamp(4rem, 9.5vw, 8.25rem); font-weight: 800; line-height: .9; letter-spacing: -0.055em; }
 .hero-lede { max-width: 30rem; font-size: 1.25rem; line-height: 1.45; margin-bottom: 2rem; }
 .button-row { align-items: center; gap: 1.5rem 2rem; }
 .hero-art { position: relative; align-self: end; height: min(600px, 52vw); }
-.sun { position: absolute; left: 50%; top: 50%; width: 84%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: var(--accent); }
-.cutout { position: absolute; left: 50%; bottom: 0; translate: -50% 0; width: auto; height: 100%; max-width: none; }
+.portrait { position: absolute; right: 0; bottom: 0; width: auto; height: 100%; max-width: 100%; object-fit: contain; object-position: bottom right; }
 
 /* Selected work cards */
 .selected { padding-block: 2.75rem 2rem; }
@@ -111,7 +107,7 @@ html[data-theme="dark"] .pill-dark:hover { color: #111315; }
 .card-stage img { object-fit: cover; }
 .card-title { display: block; margin-top: .9rem; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.03em; }
 .card-note { display: block; margin-top: .15rem; color: var(--muted); }
-.card:hover .card-title { color: var(--link); text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 2px; }
+.card:hover .card-title { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 2px; }
 
 /* Gallery */
 .previews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.25rem; }
@@ -277,8 +273,8 @@ html[data-theme="dark"] .pill-dark:hover { color: #111315; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* The portrait rises into the sun once, on load. */
-  .cutout { animation: rise 1s cubic-bezier(.16, 1, .3, 1) .1s both; }
+  /* The portrait rises once, on load. */
+  .portrait { position: absolute; right: 0; bottom: 0; width: auto; height: 100%; max-width: 100%; object-fit: contain; object-position: bottom right; }
   @keyframes rise { from { transform: translateY(8%); opacity: 0; } }
 
   /* Scrolling past RoadGuard scans the photo and reveals what the model found. */
