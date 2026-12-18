@@ -70,7 +70,7 @@ export default function Home() {
         <section className="hero wrap" aria-labelledby="hero-title">
           <div className="hero-copy">
             <p className="status">Open to work in Bengaluru, Kochi and Dubai</p>
-            <h1 id="hero-title">Jophin<br />Babu</h1>
+            <h1 id="hero-title"><span className="line"><span>Jophin</span></span><span className="line"><span>Babu</span></span></h1>
             <p className="hero-lede">
               Software engineer building web and mobile apps. Systems I built are used daily by 1,000+ staff
               at Amala Hospital.
@@ -85,9 +85,9 @@ export default function Home() {
           </div>
           <div className="hero-art" aria-hidden>
             <span className="sun" />
-            <svg className="orbit orbit-back" viewBox="0 0 400 120"><ellipse cx="200" cy="60" rx="196" ry="48" /></svg>
+            <svg className="orbit orbit-back" viewBox="0 0 400 120"><ellipse cx="200" cy="60" rx="196" ry="48" pathLength={1} /></svg>
             <Image className="portrait" src="/portrait.png" alt="" width={1000} height={1000} priority sizes="(max-width: 820px) 90vw, 560px" />
-            <svg className="orbit orbit-front" viewBox="0 0 400 120"><path d="M4 60 A196 48 0 0 0 396 60" /></svg>
+            <svg className="orbit orbit-front" viewBox="0 0 400 120"><path d="M4 60 A196 48 0 0 0 396 60" pathLength={1} /></svg>
             <svg className="spark" viewBox="0 0 24 24"><path d="M12 0c.8 6.4 5.6 11.2 12 12-6.4.8-11.2 5.6-12 12-.8-6.4-5.6-11.2-12-12C6.4 11.2 11.2 6.4 12 0z" /></svg>
           </div>
         </section>
