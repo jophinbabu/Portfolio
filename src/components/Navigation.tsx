@@ -32,7 +32,7 @@ export default function Navigation() {
             <Moon className="icon-moon" size={18} aria-hidden />
             <Sun className="icon-sun" size={18} aria-hidden />
           </button>
-          <a className="pill pill-dark pill-small" href="#contact">Let&apos;s talk <span aria-hidden>↗</span></a>
+          <a className="pill pill-dark pill-small" href="#contact">Let&apos;s talk</a>
           <button
             type="button"
             className="icon-button menu-button"

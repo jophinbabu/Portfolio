@@ -69,44 +69,41 @@ export default function Home() {
       <main id="main">
         <section className="hero wrap" aria-labelledby="hero-title">
           <div className="hero-copy">
-            <p className="status"><span className="status-dot" aria-hidden />Available for work</p>
+            <p className="status"><span className="status-dot" aria-hidden />Open to work in Bengaluru, Kochi and Dubai</p>
             <h1 id="hero-title">Jophin<br />Babu<span className="accent-dot">.</span></h1>
             <p className="hero-lede">
               Frontend developer building web and mobile apps with React, Next.js and React Native. More than
               1,000 people at Amala Hospital use systems I helped build, every day.
             </p>
             <div className="button-row">
-              <a className="pill pill-dark" href="#work">View work <span aria-hidden>↓</span></a>
+              <a className="pill pill-dark" href="#selected-title">View work</a>
               <a className="arrow-link" href={portfolioAssets.resume} target="_blank" rel="noopener noreferrer">
-                Résumé <span aria-hidden>↗</span>
+                Download résumé
               </a>
             </div>
           </div>
           <div className="hero-art" aria-hidden>
             <span className="sun" />
-            <svg className="orbit" viewBox="0 0 400 140"><ellipse cx="200" cy="70" rx="196" ry="56" /></svg>
-            <svg className="spark" viewBox="0 0 24 24"><path d="M12 0c.8 6.4 5.6 11.2 12 12-6.4.8-11.2 5.6-12 12-.8-6.4-5.6-11.2-12-12C6.4 11.2 11.2 6.4 12 0z" /></svg>
-            <Image className="cutout" src="/profile-cutout.png" alt="" width={751} height={1200} priority sizes="(max-width: 820px) 80vw, 440px" />
+            <Image className="cutout" src="/profile-cutout.png" alt="" width={1000} height={988} priority sizes="(max-width: 820px) 80vw, 440px" />
           </div>
         </section>
 
         <section className="selected wrap" aria-labelledby="selected-title">
           <div className="selected-head">
-            <h2 id="selected-title">Selected work<sup>(03)</sup></h2>
-            <a className="arrow-link" href="#work">All projects <span aria-hidden>↗</span></a>
+            <h2 id="selected-title">Selected work</h2>
+            <a className="arrow-link" href="#work">See all projects</a>
           </div>
           <ul className="cards">
             {[
-              { href: "#bloodlink", title: "BloodLink", tone: "tone-blue", img: bloodlink[0], alt: "BloodLink sign-in screen" },
-              { href: "#hr", title: "Hospital HR", tone: "tone-lilac", img: "/hr/home.png", alt: "Hospital HR app home screen" },
-              { href: "#shopchat", title: "ShopChat", tone: "tone-peach", img: "/shopchat/store.png", alt: "A shop's ordering page in ShopChat" },
+              { href: "#bloodlink", title: "BloodLink", note: "Blood bank system at Amala Hospital", img: "/work/bloodlink.jpg", alt: "BloodLink sign-in screen on a phone" },
+              { href: "#hr", title: "Hospital HR", note: "Attendance, shifts and leave for 1,000+ staff", img: "/work/hospital-hr.jpg", alt: "Hospital HR app showing today's attendance on a phone" },
+              { href: "#shopchat", title: "ShopChat", note: "WhatsApp ordering for small shops", img: "/work/shopchat.jpg", alt: "A shop's menu in ShopChat on a phone" },
             ].map((c) => (
               <li key={c.title}>
-                <a className={`card ${c.tone}`} href={c.href}>
-                  <span className="card-stage">
-                    <span className="phone card-phone"><Image src={c.img} alt={c.alt} fill sizes="200px" /></span>
-                  </span>
-                  <span className="card-title">{c.title}<span aria-hidden>↗</span></span>
+                <a className="card" href={c.href}>
+                  <span className="card-stage"><Image src={c.img} alt={c.alt} fill sizes="(max-width: 820px) 92vw, 400px" /></span>
+                  <span className="card-title">{c.title}</span>
+                  <span className="card-note">{c.note}</span>
                 </a>
               </li>
             ))}
