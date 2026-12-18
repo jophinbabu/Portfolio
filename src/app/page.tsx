@@ -72,14 +72,15 @@ export default function Home() {
             <p className="status">Open to work in Bengaluru, Kochi and Dubai</p>
             <h1 id="hero-title">Jophin<br />Babu</h1>
             <p className="hero-lede">
-              Frontend developer building web and mobile apps with React, Next.js and React Native. More than
-              1,000 people at Amala Hospital use systems I helped build, every day.
+              Software engineer building web and mobile apps. Systems I built are used daily by 1,000+ staff
+              at Amala Hospital.
             </p>
             <div className="button-row">
               <a className="pill pill-dark" href="#selected-title">View work</a>
               <a className="arrow-link" href={portfolioAssets.resume} target="_blank" rel="noopener noreferrer">
                 Download résumé
               </a>
+              <a className="arrow-link" href="mailto:jophin735@gmail.com">jophin735@gmail.com</a>
             </div>
           </div>
           <div className="hero-art" aria-hidden>
@@ -188,7 +189,7 @@ export default function Home() {
               </p>
               <p className="stack">YOLOv8, FastAPI, React, Docker, AWS</p>
               <div className="road-map">
-                <Image src={roadguard[2]} alt="RoadGuard dashboard with 33 confirmed defects beside a map" fill sizes="(max-width: 820px) 100vw, 50vw" />
+                <Image src="/work/roadguard.jpg" alt="RoadGuard dashboard with 33 confirmed defects on a laptop, beside a phone that has outlined a pothole" fill sizes="(max-width: 820px) 100vw, 50vw" />
               </div>
               <div className="panel-actions">
                 <Gallery title="RoadGuard AI" shots={shots.roadguard} />
@@ -199,8 +200,8 @@ export default function Home() {
 
           <div className="pair">
             <article>
-              <div className="shot shot-chat">
-                <Image src={bigChat[2]} alt="BigChat sign-in page" fill sizes="(max-width: 820px) 100vw, 50vw" />
+              <div className="shot shot-cover">
+                <Image src="/work/bigchat.jpg" alt="BigChat open on a laptop, showing a conversation with call and video buttons" fill sizes="(max-width: 820px) 100vw, 50vw" />
               </div>
               <h3>BigChat</h3>
               <p>

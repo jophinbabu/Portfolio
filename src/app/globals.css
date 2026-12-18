@@ -88,14 +88,14 @@ html[data-theme="dark"] .pill-dark:hover { color: #111315; }
 .pill-small { min-height: 42px; padding: .45rem 1.1rem; font-size: .975rem; }
 .arrow-link { display: inline-flex; white-space: nowrap; gap: .4rem; font-weight: 600; text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 1.5px; }
 .arrow-link:hover { text-decoration-thickness: 3px; }
-.hero { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 2rem; min-height: min(640px, calc(100svh - 68px)); border-bottom: 1px solid var(--line); }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(1rem, 3vw, 3rem); max-width: 1240px; min-height: min(640px, calc(100svh - 68px)); border-bottom: 1px solid var(--line); }
 .hero-copy { padding-block: 3.5rem; }
 .status { font-size: 1.0625rem; font-weight: 500; color: var(--muted); }
-.hero h1 { margin: 1.25rem 0 1.5rem; font-size: clamp(4rem, 9.5vw, 8.25rem); font-weight: 800; line-height: .9; letter-spacing: -0.055em; }
-.hero-lede { max-width: 30rem; font-size: 1.25rem; line-height: 1.45; margin-bottom: 2rem; }
+.hero h1 { margin: 1rem 0 1.5rem; font-size: clamp(4rem, 9vw, 8.5rem); font-weight: 800; line-height: 1.02; letter-spacing: -0.055em; }
+.hero-lede { max-width: 27rem; font-size: 1.25rem; line-height: 1.45; margin-bottom: 2rem; }
 .button-row { align-items: center; gap: 1.5rem 2rem; }
-.hero-art { position: relative; align-self: end; height: min(600px, 52vw); }
-.portrait { position: absolute; right: 0; bottom: 0; width: auto; height: 100%; max-width: 100%; object-fit: contain; object-position: bottom right; }
+.hero-art { position: relative; align-self: end; height: min(620px, 50vw); }
+.portrait { position: absolute; left: 50%; translate: -50% 0; bottom: 0; width: auto; height: 100%; max-width: 100%; object-fit: contain; object-position: bottom right; }
 
 /* Selected work cards */
 .selected { padding-block: 2.75rem 2rem; }
@@ -186,14 +186,13 @@ html[data-theme="dark"] .pill-dark:hover { color: #111315; }
 .road-photo { position: relative; aspect-ratio: 764 / 1024; overflow: clip; align-self: start; min-height: 100%; width: 100%; }
 .road-photo img { object-fit: cover; object-position: 50% 70%; }
 .road-scan { display: none; }
-.road-map { position: relative; aspect-ratio: 2.3; margin-top: 1.75rem; border-radius: 10px; overflow: hidden; background: #111; }
-/* Crops the browser bar out of the screenshot. */
-.road-map img { object-fit: cover; object-position: 0 50%; transform: scale(1.06); transform-origin: 0 25%; }
+.road-map { position: relative; aspect-ratio: 4 / 3; margin-top: 1.75rem; border-radius: 10px; overflow: hidden; background: #c9ddd3; }
+.road-map img { object-fit: cover; }
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(3rem, 5vw, 4rem) clamp(2rem, 4vw, 3.5rem); margin-top: clamp(4rem, 8vw, 7rem); }
-.shot { position: relative; aspect-ratio: 16 / 9; margin-bottom: 1.5rem; border-radius: 10px; overflow: hidden; background: #0c1020; }
+.shot { position: relative; aspect-ratio: 4 / 3; margin-bottom: 1.5rem; border-radius: 10px; overflow: hidden; background: #0c1020; }
 .shot img { object-fit: cover; }
-.shot-chat img { object-position: 0 50%; }
-.shot-trading img { transform: scale(1.85); transform-origin: 0 100%; object-position: 0 100%; }
+.shot-cover { background: #f3c88a; }
+.shot-trading img { object-position: 0 100%; }
 
 .more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem clamp(2rem, 4vw, 3.5rem); margin-top: clamp(3rem, 6vw, 5rem); padding-top: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--line); }
 
@@ -274,7 +273,7 @@ html[data-theme="dark"] .pill-dark:hover { color: #111315; }
 
 @media (prefers-reduced-motion: no-preference) {
   /* The portrait rises once, on load. */
-  .portrait { position: absolute; right: 0; bottom: 0; width: auto; height: 100%; max-width: 100%; object-fit: contain; object-position: bottom right; }
+  .portrait { position: absolute; left: 50%; translate: -50% 0; bottom: 0; width: auto; height: 100%; max-width: 100%; object-fit: contain; object-position: bottom right; }
   @keyframes rise { from { transform: translateY(8%); opacity: 0; } }
 
   /* Scrolling past RoadGuard scans the photo and reveals what the model found. */
