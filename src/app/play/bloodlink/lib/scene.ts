@@ -74,7 +74,7 @@ export class Scene {
   spin(on: boolean) { if (this.stage !== "bag") return; this.spinning = on; if (on && this.calm) { this.spinning = false; this.apart = 1; this.settle(); this.onSpin(1); this.onSpun(); } this.wake(); }
   split() { this.stage = "split"; this.began = this.time; this.spinning = false; if (this.calm) { this.began = -1e6; this.settle(); } this.wake(); }
   tests(state: "wait" | "clear" | "bad") { this.locked = state !== "clear"; this.bad = state === "bad"; this.wake(); }
-  pick(part: Part | null) { this.picked = part; this.result = "none"; this.drops = []; this.wake(); }
+  pick(part: Part | null) { this.picked = part; this.result = "none"; this.drops = []; if (this.calm) this.settle(); this.wake(); }
   /** Puts cells under the microscope. They clump, or they stay apart. */
   look(clumps: boolean) {
     const roll = dice(Math.floor(this.time) + 3), box = this.picked ? this.boxes[this.picked] : null, n = this.w < 560 ? 120 : 190;
@@ -88,7 +88,7 @@ export class Scene {
   private names: Record<Part, string> | null = null;
   private next: "clump" | "fine" = "fine"; private asked = 0;
   issue(part: Part) { this.gone.add(part); this.wake(); }
-  trace(names: Record<Part, string>) { this.names = names; this.stage = "trace"; this.picked = null; this.drops = []; this.wake(); }
+  trace(names: Record<Part, string>) { this.names = names; this.stage = "trace"; this.picked = null; this.drops = []; if (this.calm) this.settle(); this.wake(); }
   wake() { if (!this.frame) { this.last = performance.now(); this.frame = requestAnimationFrame(this.tick); } }
   stop() { cancelAnimationFrame(this.frame); this.frame = -1; }
 
