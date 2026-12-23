@@ -7,10 +7,11 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test tests/order-desk.test.mts"
+    "test": "node --test tests/order-desk.test.mts tests/sand-rescue.test.mts"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
+    "@fontsource-variable/archivo": "^5.3.1",
     "@fontsource-variable/schibsted-grotesk": "^5.3.1",
     "@fontsource/saira-stencil-one": "^5.3.1",
     "@next/third-parties": "^16.1.6",
