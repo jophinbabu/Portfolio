@@ -38,6 +38,8 @@ NEXT_PUBLIC_SUPABASE_BUCKET=       # optional; defaults to portfolio-assets
 
 ```
 src/app/          page, layout, sitemap and robots
+src/app/play/     demos linked from the homepage, including a small BloodLink
+src/app/demos/    demo code and the original versions
 src/components/   navigation, project gallery, contact form, tracked links
 src/lib/          image paths and screenshot lists
 public/           images, resume and social preview image

@@ -44,13 +44,13 @@ export function Everyone({ first }: { first: Record<Mode, Tally> }) {
 
 const ASKS = [{ patient: 296, agent: "exercise", crowd: 20 }, { patient: 296, agent: "ride", crowd: 20 }, { patient: 296, agent: "food", crowd: 20 }];
 /** Calls the real endpoint. What was said before goes back in with each request, so the budget works without a database. */
-export function Api() {
+export function Api({ path = "/demos/the-shadow-stays/api" }: { path?: string }) {
   const [replies, setReplies] = useState<Reply[]>([]), [busy, setBusy] = useState(false), turn = replies.length;
   const said = turn ? (() => { try { return JSON.parse(replies[turn - 1].body).said as Record<string, number> | undefined; } catch { return undefined; } })() : undefined;
   const body = JSON.stringify({ ...ASKS[Math.min(turn, 2)], ...(said ? { said } : {}) });
   const send = async () => {
     setBusy(true); const from = performance.now();
-    try { const r = await fetch("/demos/the-shadow-stays/api", { method: "POST", headers: { "Content-Type": "application/json" }, body }), text = await r.text(); setReplies((a) => [...a, { status: r.status, time: Math.round(performance.now() - from), body: text }]); }
+    try { const r = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body }), text = await r.text(); setReplies((a) => [...a, { status: r.status, time: Math.round(performance.now() - from), body: text }]); }
     catch { setReplies((a) => [...a, { status: 0, time: 0, body: "No answer. Check your connection and start again." }]); }
     setBusy(false);
   };
@@ -65,7 +65,7 @@ export function Api() {
       </div>
       <div className={styles.code}>
         <p>{over ? "The last request" : "The next request"}</p>
-        <pre tabIndex={0} aria-label="Request"><code>{`POST /demos/the-shadow-stays/api\n${over ? JSON.stringify(ASKS[Math.min(turn, 3) - 1]) : body}`}</code></pre>
+        <pre tabIndex={0} aria-label="Request"><code>{`POST ${path}\n${over ? JSON.stringify(ASKS[Math.min(turn, 3) - 1]) : body}`}</code></pre>
         <p aria-live="polite">{last ? (last.status ? `Answer ${turn} came back with status ${last.status} in ${last.time} ms` : "No answer") : "The answer will show here"}</p>
         <pre tabIndex={0} aria-label="Answer" data-empty={!last}><code>{last ? pretty(last.body) : "\n\n\n"}</code></pre>
       </div>

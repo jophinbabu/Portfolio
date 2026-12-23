@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 const LINKS = [
+  ["#play", "Play"],
   ["#work", "Work"],
   ["#about", "About"],
   ["#experience", "Experience"],
@@ -13,7 +14,7 @@ const LINKS = [
 export default function Navigation() {
   const [open, setOpen] = useState(false);
   // Demo pages stand on their own.
-  const isDemo = usePathname().startsWith("/demos");
+  const isDemo = /^\/(demos|play)(\/|$)/.test(usePathname());
 
   // Every visit starts in light mode, so the choice is not saved.
   const toggleTheme = () => {

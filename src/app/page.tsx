@@ -1,5 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
+import Play from "@/components/Play";
 import Gallery from "@/components/Gallery";
 import TrackedLink from "@/components/TrackedLink";
 import Skill from "@/components/Skill";
@@ -91,6 +93,8 @@ export default function Home() {
           </div>
         </section>
 
+        <Play />
+
         <section className="selected wrap" aria-labelledby="selected-title">
           <div className="selected-head">
             <h2 id="selected-title">Selected work</h2>
@@ -157,7 +161,9 @@ export default function Home() {
                 <div><dt>Less admin work</dt><dd>30%</dd></div>
               </dl>
               <p className="stack">React Native, Spring Boot</p>
-              <Gallery title="BloodLink" shots={shots.bloodlink} />
+              <Gallery title="BloodLink" shots={shots.bloodlink}>
+                <Link className="button button-try" href="/play/bloodlink">Try a small version</Link>
+              </Gallery>
             </div>
             <div className="phones">
               <div className="phone phone-front"><Image src={bloodlink[0]} alt="BloodLink sign-in screen" fill sizes="320px" /></div>
