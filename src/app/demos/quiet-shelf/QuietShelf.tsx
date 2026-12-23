@@ -55,13 +55,19 @@ export default function QuietShelf() {
   useEffect(() => {
     calm.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const el = canvas.current!;
-    let s: Scene | null = null;
-    try {
-      s = new Scene(el); s.calm = calm.current; s.onPlace = setSpots; scene.current = s; s.wake();
-    } catch { queueMicrotask(() => setNoScene(true)); }
-    const watch = new ResizeObserver(() => s?.resize());
+    const open = () => {
+      try {
+        const s = new Scene(el);
+        s.calm = calm.current; s.onPlace = setSpots; scene.current = s; s.wake(); setNoScene(false);
+      } catch { setNoScene(true); }
+    };
+    // If the graphics chip gives up, the numbers go on and the store comes back as soon as it can.
+    const lost = (e: Event) => { e.preventDefault(); scene.current?.stop(); scene.current = null; setNoScene(true); };
+    el.addEventListener("webglcontextlost", lost); el.addEventListener("webglcontextrestored", open);
+    queueMicrotask(open);
+    const watch = new ResizeObserver(() => scene.current?.resize());
     watch.observe(el);
-    return () => { watch.disconnect(); s?.stop(); scene.current = null; noise.current?.close(); clearTimeout(hush.current); };
+    return () => { watch.disconnect(); el.removeEventListener("webglcontextlost", lost); el.removeEventListener("webglcontextrestored", open); scene.current?.stop(); scene.current = null; noise.current?.close(); clearTimeout(hush.current); };
   }, []);
 
   const step = useCallback((e: Engine, now: number) => {

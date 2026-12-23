@@ -7,58 +7,53 @@ import { BAYS, GOODS, TINTS } from "./store";
 type V = [number, number, number];
 type Mesh = { vao: WebGLVertexArrayObject; count: number };
 type Program = { id: WebGLProgram; at: (n: string) => WebGLUniformLocation | null };
-const LIGHTS = 16, N = GOODS.length;
+const LIGHTS = 14, N = GOODS.length;
 const CRATE = { w: 1.32, h: 0.66, d: 1.05 }, PITCH = 1.5, STEP = 1.06, GAP = 1.5;
 const HEAD = "#version 300 es\nprecision highp float;\nprecision highp int;\n";
+// The light is worked out for each corner and not for each pixel, so that a small laptop chip can draw the store.
 const LIT = `
-uniform vec4 uSpot[${LIGHTS}]; uniform vec3 uTone[${LIGHTS}]; uniform vec3 uPage, uTorch, uAim; uniform float uBeam;
+uniform vec4 uSpot[${LIGHTS}]; uniform vec3 uTone[${LIGHTS}]; uniform vec3 uTorch, uAim; uniform float uBeam; uniform vec2 uFar;
 vec3 lit(vec3 p, vec3 n) {
   vec3 sum = vec3(.034, .024, .024) + vec3(.02) * max(n.y, 0.);
-  for (int i = 0; i < ${LIGHTS}; i++) { vec3 d = uSpot[i].xyz - p; float r = dot(d, d); sum += uTone[i] * uSpot[i].w * (.3 + .7 * max(dot(n, d) / sqrt(r + .01), 0.)) / (.5 + 2.1 * r); }
-  vec3 t = uTorch - p; float far = length(t), cone = dot(-t / far, normalize(uAim - uTorch));
-  sum += uBeam * vec3(1., .97, .86) * smoothstep(.86, .965, cone) * (.25 + .75 * max(dot(n, t / far), 0.)) * 5.5 / (1.5 + far * far);
-  return sum;
-}
-vec3 hazy(vec3 c, float z) { return mix(c, uPage, smoothstep(uFar.x, uFar.y, z)); }`;
+  for (int i = 0; i < ${LIGHTS}; i++) { vec3 d = uSpot[i].xyz - p; float r = dot(d, d); sum += uTone[i] * (uSpot[i].w * (.3 + .7 * max(dot(n, d) * inversesqrt(r + .01), 0.)) / (.5 + 2.1 * r)); }
+  vec3 t = uTorch - p; float far = length(t) + .001, cone = dot(-t / far, normalize(uAim - uTorch));
+  return sum + uBeam * vec3(1., .97, .86) * (smoothstep(.86, .965, cone) * (.25 + .75 * max(dot(n, t / far), 0.)) * 5.5 / (1.5 + far * far));
+}`;
 const CRATE_V = `${HEAD}
 uniform mat4 uView; uniform float uMirror;
+${LIT}
 in vec3 aPos, aNormal; in float aPart; in vec4 aPlace; in vec4 aLive; in vec3 aTint;
-out vec3 vP, vN, vL, vTint; flat out float vPart; out float vGlow, vCold, vZ; flat out float vId;
+out vec3 vBase, vSelf, vLight; out vec2 vAt; out vec2 vLive; out float vHaze; flat out float vFront; flat out vec2 vCell;
 void main() {
-  vec3 p = aPos; p.z += aLive.z * .82; vL = aPos; vN = aNormal; vN.y *= uMirror; vPart = aPart; vTint = aTint; vGlow = aLive.x; vCold = aLive.y; vId = aPlace.w;
-  p += aPlace.xyz; vP = p; p.y *= uMirror; gl_Position = uView * vec4(p, 1.); vZ = gl_Position.w;
+  vec3 p = aPos + aPlace.xyz; p.z += aLive.z * .82; vLight = lit(p, aNormal);
+  if (aPart > .5) { float k = fract(aPart * 7.13 + aPlace.w * .37); vBase = mix(aTint, vec3(1., .96, .9), .25 + .5 * k) * 1.1; vSelf = vBase * aLive.x * .68; vFront = 0.; }
+  else { vBase = mix(aTint * .42, vec3(.2, .11, .09), .3) * 1.15; vSelf = aTint * aLive.x * .5; vFront = step(.5, aNormal.z); if (vFront > .5) vSelf = aTint * aLive.x; }
+  vAt = vec2(aPos.x / ${(CRATE.w / 2).toFixed(3)}, aPos.y / ${CRATE.h.toFixed(3)}); vLive = aLive.xy; vCell = vec2(mod(aPlace.w, 4.), floor(aPlace.w / 4.));
+  p.y *= uMirror; gl_Position = uView * vec4(p, 1.); vHaze = smoothstep(uFar.x, uFar.y, gl_Position.w);
 }`;
 const CRATE_F = `${HEAD}
-uniform vec2 uFar; uniform sampler2D uNames; uniform float uTime, uMirror;
-${LIT}
-in vec3 vP, vN, vL, vTint; flat in float vPart; in float vGlow, vCold, vZ; flat in float vId; out vec4 color;
+uniform sampler2D uNames; uniform float uTime; uniform vec3 uPage;
+in vec3 vBase, vSelf, vLight; in vec2 vAt; in vec2 vLive; in float vHaze; flat in float vFront; flat in vec2 vCell; out vec4 color;
 void main() {
-  vec3 n = normalize(vN); if (uMirror < 0.) n.y = -n.y;
-  vec3 light = lit(vP, n), c;
-  if (vPart > .5) { float k = fract(vPart * 7.13 + vId * .37); vec3 good = mix(vTint, vec3(1., .96, .9), .25 + .5 * k); c = good * light * 1.1 + good * vGlow * .75; }
-  else {
-    vec3 shell = mix(vTint * .42, vec3(.2, .11, .09), .3); c = shell * light * 1.15; vec2 q = vec2(vL.x / ${(CRATE.w / 2).toFixed(3)}, vL.y / ${CRATE.h.toFixed(3)});
-    if (vN.z > .5) {
-      float rim = max(smoothstep(.9, .97, abs(q.x)), max(smoothstep(.9, .98, q.y), smoothstep(.09, .02, q.y)));
-      float inside = (1. - .55 * abs(q.x)) * (1. - .35 * abs(q.y - .45)); c += vTint * vGlow * (.95 * inside + .35 * rim);
-      vec2 l = vec2(q.x / 1.56 + .5, (q.y - .16) / .5);
-      if (l.x > 0. && l.x < 1. && l.y > 0. && l.y < 1.) {
-        float col = mod(vId, 4.), row = floor(vId / 4.); float ink = texture(uNames, vec2((col + l.x) / 4., (row + 1. - l.y) / 15.)).r;
-        vec3 card = vec3(1., .95, .87); c = mix(card, vec3(.13, .05, .04), ink) * (light * 1.3 + vGlow * .62 + vec3(.16, .13, .115) + vec3(.2, .42, .5) * vCold * .55);
-      }
-      float lamp = step(abs(q.x), .74) * smoothstep(.74, .77, q.y) * smoothstep(.88, .85, q.y); c = mix(c, vec3(.05, .03, .03), lamp); c += lamp * vec3(.56, .91, 1.) * vCold * (1.5 + .3 * sin(uTime * 5.));
-    } else c += vTint * vGlow * .5;
-  }
-  color = vec4(hazy(c, vZ), 1.);
+  vec3 c = vBase * vLight; vec2 q = vAt, l = vec2(q.x / 1.56 + .5, (q.y - .16) / .5);
+  float ink = texture(uNames, vec2((vCell.x + clamp(l.x, .01, .99)) / 4., (vCell.y + 1. - clamp(l.y, .02, .98)) / 15.)).r;
+  if (vFront > .5) {
+    float rim = max(smoothstep(.9, .97, abs(q.x)), max(smoothstep(.9, .98, q.y), 1. - smoothstep(.02, .09, q.y)));
+    c += vSelf * (.95 * (1. - .55 * abs(q.x)) * (1. - .35 * abs(q.y - .45)) + .35 * rim);
+    float card = step(0., l.x) * step(l.x, 1.) * step(0., l.y) * step(l.y, 1.);
+    c = mix(c, mix(vec3(1., .95, .87), vec3(.13, .05, .04), ink) * (vLight * 1.3 + vLive.x * .62 + vec3(.16, .13, .115) + vec3(.11, .23, .275) * vLive.y), card);
+    float lamp = step(abs(q.x), .74) * step(.75, q.y) * step(q.y, .87); c = mix(c, vec3(.05, .03, .03), lamp) + lamp * vec3(.56, .91, 1.) * vLive.y * (1.5 + .3 * sin(uTime * 5.));
+  } else c += vSelf;
+  color = vec4(mix(c, uPage, vHaze), 1.);
 }`;
 const SOLID_V = `${HEAD}
-uniform mat4 uView; uniform mat4 uPlace; uniform float uMirror; in vec3 aPos, aNormal, aTone; out vec3 vP, vN, vTone; out float vZ;
-void main() { vec4 p = uPlace * vec4(aPos, 1.); vP = p.xyz; vN = mat3(uPlace) * aNormal; vTone = aTone; p.y *= uMirror; gl_Position = uView * p; vZ = gl_Position.w; }`;
-const SOLID_F = `${HEAD}
-uniform vec2 uFar; uniform float uAlpha, uSelf;
+uniform mat4 uView, uPlace; uniform float uMirror, uSelf;
 ${LIT}
-in vec3 vP, vN, vTone; in float vZ; out vec4 color;
-void main() { vec3 c = vTone * (lit(vP, normalize(vN)) + uSelf); color = vec4(hazy(c, vZ), 1.) * uAlpha; }`;
+in vec3 aPos, aNormal, aTone; out vec3 vColor; out float vHaze;
+void main() { vec4 p = uPlace * vec4(aPos, 1.); vColor = aTone * (lit(p.xyz, normalize(mat3(uPlace) * aNormal)) + uSelf); p.y *= uMirror; gl_Position = uView * p; vHaze = smoothstep(uFar.x, uFar.y, gl_Position.w); }`;
+const SOLID_F = `${HEAD}
+uniform float uAlpha; uniform vec3 uPage; in vec3 vColor; in float vHaze; out vec4 color;
+void main() { color = vec4(mix(vColor, uPage, vHaze), 1.) * uAlpha; }`;
 const HALO_V = `${HEAD}
 uniform mat4 uView; uniform vec2 uScreen; in vec2 aPos; in vec4 aPlace; in vec4 aLive; in vec3 aTint; out vec2 vAt; out vec3 vTone;
 void main() { vAt = aPos; float cold = aLive.y; vTone = aTint * aLive.x * .20 + vec3(.40, .82, 1.) * cold * .55; vec4 q = uView * vec4(aPlace.xyz + vec3(0., .5, .56 + aLive.z * .82), 1.);
@@ -106,7 +101,7 @@ export class Scene {
   private flash = new Float32Array(N); private ember = new Float32Array(N); private cold = new Float32Array(N); private coldTo = new Float32Array(N); private out = new Float32Array(N);
   private wide: boolean | null = null; private view = new Float32Array(16); private far = [10, 30];
   private who: { at: V; to: V; item: number; beam: number; on: boolean } = { at: [0, 0, 3], to: [0, 0, 3], item: -1, beam: 0, on: false };
-  private frame = 0; private last = 0; private time = 0;
+  private frame = 0; private last = 0; private time = 0; private sharp = 1.75; private slow = 0;
   /** Seconds until the light of a sale is gone. */
   calm = false;
   onPlace: (spots: Spot[]) => void = () => {};
@@ -139,7 +134,9 @@ export class Scene {
     const cone: number[] = [], ci: number[] = [], K = 28;
     for (let i = 0; i <= K; i++) { const a = (i / K) * Math.PI * 2; cone.push(Math.cos(a), Math.sin(a), 0, Math.cos(a), Math.sin(a), 1); if (i < K) ci.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 2, i * 2 + 1, i * 2 + 3); }
     this.cone = this.mesh([cone], [3], ci);
-    const f = shape(), R = 60; f.pos.push(-R, 0, -R, R, 0, -R, R, 0, R, -R, 0, R); for (let i = 0; i < 4; i++) { f.normal.push(0, 1, 0); f.extra.push(...rgb("#6b4034")); } f.index.push(0, 1, 2, 0, 2, 3);
+    const f = shape(), across = [-60, ...Array.from({ length: 65 }, (_, i) => -14 + i * 0.4375), 60], deep = [-60, ...Array.from({ length: 53 }, (_, i) => -16 + i * 0.4375), 40], tile = rgb("#6b4034");
+    for (const z of deep) for (const x of across) { f.pos.push(x, 0, z); f.normal.push(0, 1, 0); f.extra.push(...tile); }
+    for (let j = 0; j < deep.length - 1; j++) for (let i = 0; i < across.length - 1; i++) { const a = j * across.length + i, b = a + across.length; f.index.push(a, b, a + 1, a + 1, b, b + 1); }
     this.floor = this.mesh([f.pos, f.normal, f.extra], [3, 3, 3], f.index);
     this.names();
   }
@@ -191,7 +188,7 @@ export class Scene {
     const spots = [0, 1, 2, 3].map((r): [number, number] => (wide ? [(r % 2 ? 1 : -1) * (W / 2 + GAP / 2), r < 2 ? -5.7 : 0] : [0, -4.35 * (3 - r)]));
     GOODS.forEach((g, i) => { const [x, z] = spots[g.rack]; this.place.set([x + (g.bay - (BAYS - 1) / 2) * PITCH, 0.2 + g.level * STEP, z, i], i * 4); });
     for (const [x, z] of spots) {
-      for (let l = 0; l < 3; l++) box(s, [x, 0.12 + l * STEP, z], [W, 0.07, CRATE.d + 0.12], board);
+      for (let l = 0; l < 3; l++) for (let b = 0; b < BAYS * 2; b++) box(s, [x + (b + 0.5 - BAYS) * (PITCH / 2), 0.12 + l * STEP, z], [PITCH / 2, 0.07, CRATE.d + 0.12], board);
       for (let b = 0; b <= BAYS; b++) for (const d of [-0.56, 0.56]) box(s, [x + (b - BAYS / 2) * PITCH, 0, z + d], [0.08, STEP * 3 - 0.02, 0.07], post);
     }
     this.racks = this.mesh([s.pos, s.normal, s.extra], [3, 3, 3], s.index);
@@ -227,7 +224,7 @@ export class Scene {
 
   private tick = (now: number) => {
     this.frame = 0;
-    const dt = Math.min(0.06, (now - this.last) / 1000), who = this.who; this.last = now; this.time += dt;
+    const before = this.last, dt = Math.min(0.06, (now - before) / 1000), who = this.who; this.last = now; this.time += dt;
     let busy = false;
     const soft = (a: number, b: number, tau: number) => (this.calm ? b : a + (b - a) * (1 - Math.exp(-dt / tau)));
     for (let i = 0; i < N; i++) {
@@ -242,12 +239,15 @@ export class Scene {
     who.at = who.at.map((n, i) => n + (who.to[i] - n) * step) as V;
     who.beam = soft(who.beam, who.on && left < 0.7 ? 1 : 0, 0.1);
     if (left > 0.02 || who.beam > 0.02) busy = true;
+    // A slow chip gets fewer pixels instead of a slow store.
+    this.slow = busy && now - before > 42 ? this.slow + 1 : Math.max(0, this.slow - 1);
+    if (this.slow > 24 && this.sharp > 0.8) { this.sharp = Math.max(0.8, Math.min(this.sharp, window.devicePixelRatio || 1) * 0.8); this.slow = 0; }
     this.draw(left);
     if (busy && !this.frame) this.frame = requestAnimationFrame(this.tick);
   };
 
   private draw(left: number) {
-    const { gl, canvas, who } = this, ratio = Math.min(2, window.devicePixelRatio || 1);
+    const { gl, canvas, who } = this, ratio = Math.min(this.sharp, window.devicePixelRatio || 1);
     const w = Math.max(1, Math.round(canvas.clientWidth * ratio)), h = Math.max(1, Math.round(canvas.clientHeight * ratio)), page = rgb(PAGE);
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     if (this.wide === null) {
