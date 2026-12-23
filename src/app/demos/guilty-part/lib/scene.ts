@@ -38,7 +38,7 @@ export type Label = { part: Part; x: number; y: number; on: number; above: boole
 export type Stage = { left: number; tall: boolean };
 
 /** Places for parts in the air, across and up, from the middle of the stage. They keep clear of the boom and the hook. */
-const WIDE: [number, number][] = [[-0.74, 0.7], [-0.36, 0.74], [-0.8, 0.27], [-0.42, 0.3], [-0.84, -0.14], [0.86, -0.5], [0.84, 0.22], [0.02, 0.76], [-0.88, -0.56]];
+const WIDE: [number, number][] = [[-0.74, 0.7], [-0.36, 0.74], [-0.8, 0.27], [-0.42, 0.3], [-0.81, -0.14], [0.86, -0.5], [0.84, 0.22], [0.02, 0.76], [-0.88, -0.56]];
 const TALL: [number, number][] = [[-0.78, 0.62], [-0.34, 0.68], [-0.78, 0.27], [-0.36, 0.32], [-0.82, -0.07], [0.1, 0.68], [0.05, 0.33], [0.54, 0.71], [-0.8, -0.68]];
 
 export class Scene {
@@ -93,8 +93,8 @@ export class Scene {
   }
 
   private camera(aspect: number) {
-    const { left, tall } = this.stage, pitch = 0.27, yaw = this.yaw, cp = Math.cos(pitch), free = 1 - left, wide = aspect * free, lift = this.split.upper + this.split.boom * 1.2, aim: V = [0, (tall ? 6.1 : 4.62) + lift * 0.5, 0];
-    this.dist = LENS * Math.max((tall ? 8.2 : 7.8) + lift * 0.5, (tall ? 8.1 : 9.2) / wide); this.half = [(this.dist / LENS) * wide, this.dist / LENS];
+    const { left, tall } = this.stage, pitch = 0.27, yaw = this.yaw, cp = Math.cos(pitch), free = 1 - left, wide = aspect * free, lift = this.split.upper + this.split.boom * 1.2, aim: V = [0, (tall ? 6.1 : 4.5) + lift * 0.5, 0];
+    this.dist = LENS * Math.max((tall ? 8.2 : 7.95) + lift * 0.5, (tall ? 8.1 : 9.2) / wide); this.half = [(this.dist / LENS) * wide, this.dist / LENS];
     const z: V = [Math.sin(yaw) * cp, Math.sin(pitch), Math.cos(yaw) * cp], x = unit(cross([0, 1, 0], z)), y = cross(z, x), eye = add(aim, mul(z, this.dist)), v = this.view, near = this.dist - 22, far = this.dist + 26, a = (far + near) / (near - far), b = (2 * far * near) / (near - far);
     for (let i = 0; i < 3; i++) { v[i * 4] = (x[i] * LENS) / aspect - left * z[i]; v[i * 4 + 1] = y[i] * LENS; v[i * 4 + 2] = z[i] * a; v[i * 4 + 3] = -z[i]; }
     v[12] = (-dot(x, eye) * LENS) / aspect + left * dot(z, eye); v[13] = -dot(y, eye) * LENS; v[14] = -dot(z, eye) * a + b; v[15] = dot(z, eye);

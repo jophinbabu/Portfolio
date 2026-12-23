@@ -70,7 +70,7 @@ export default function GuiltyPart() {
     const fit = () => {
       const s = scene.current, w = el.clientWidth; if (!s || !w) return;
       const wide = window.matchMedia("(min-width: 960px)").matches, box = panel.current!.getBoundingClientRect(), from = el.getBoundingClientRect().left;
-      s.stage = { left: wide ? Math.max(0, (box.right - from) / w - 0.012) : 0, tall: !wide && w / el.clientHeight < 1.05 };
+      s.stage = { left: wide ? Math.max(0, (box.right - from + 14) / w) : 0, tall: !wide && w / el.clientHeight < 1.05 };
       s.wake();
     };
     const open = () => { try { const s = new Scene(el); s.calm = calm.current; s.onLabels = place; scene.current = s; setNoScene(false); fit(); } catch { setNoScene(true); } };
