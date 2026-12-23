@@ -1,6 +1,7 @@
 "use client";
 
 import { Menu, Moon, Sun, X } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 const LINKS = [
@@ -11,12 +12,16 @@ const LINKS = [
 
 export default function Navigation() {
   const [open, setOpen] = useState(false);
+  // Demo pages stand on their own.
+  const isDemo = usePathname().startsWith("/demos");
 
   // Every visit starts in light mode, so the choice is not saved.
   const toggleTheme = () => {
     const root = document.documentElement;
     root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
   };
+
+  if (isDemo) return null;
 
   return (
     <header className="site-header" onKeyDown={(e) => e.key === "Escape" && setOpen(false)}>
