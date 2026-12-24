@@ -26,7 +26,7 @@
 
 /* The people */
 .people { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; margin-top: 6px; }
-.people button { position: relative; display: grid; justify-items: start; align-content: start; gap: 1px; padding: 0; border: 0; background: none; text-align: left; }
+.people button { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; align-content: start; gap: 1px; padding: 0; border: 0; background: none; text-align: left; }
 .swatch {
   position: relative; display: block; width: 100%; aspect-ratio: 10 / 11; margin-bottom: 7px;
   background: var(--ink) center / cover; border-radius: 2px; border-top: 7px solid #eceae2; box-shadow: 0 2px 0 rgb(32 38 77 / .18);
@@ -131,11 +131,15 @@
 .contact { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 26px; padding-top: 34px; font-size: 16px; }
 .contact span { flex-basis: 100%; }
 
-@media (max-width: 1100px) and (min-width: 900px) {
+@media (max-width: 1240px) and (min-width: 980px) {
+  .people { gap: 8px; }
+  .people strong { font-size: 14px; letter-spacing: -.01em; }
   .people small { font-size: 12px; }
+}
+@media (max-width: 1100px) and (min-width: 980px) {
   .twelve { grid-template-columns: 1fr 1fr; }
 }
-@media (max-width: 899px) {
+@media (max-width: 979px) {
   .lab { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "side" "changes" "team"; grid-template-rows: none; padding-bottom: 48px; }
   .side { position: static; width: min(100%, 520px); min-width: 0; margin: 22px auto 0; }
   .people { grid-template-columns: repeat(7, 78px); overflow-x: auto; margin-inline: calc(-1 * clamp(18px, 4vw, 56px)); padding: 16px clamp(18px, 4vw, 56px) 8px; scrollbar-width: thin; }

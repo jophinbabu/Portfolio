@@ -156,7 +156,7 @@ export default function Lab() {
         <p>Each one does what was asked for. Each one also opens a blind that should stay shut. Pick one and see who finds it.</p>
         <div className={styles.asks} role="group" aria-label="Choose a change">
           {CHANGES.map((c) => (
-            <button key={c.id} type="button" aria-pressed={id === c.id} onClick={() => { choose(c.id, c.show); if (matchMedia("(max-width: 899px)").matches) setTimeout(() => result.current?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }), 60); }}>{c.ask}</button>
+            <button key={c.id} type="button" aria-pressed={id === c.id} onClick={() => { choose(c.id, c.show); if (matchMedia("(max-width: 979px)").matches) setTimeout(() => result.current?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }), 60); }}>{c.ask}</button>
           ))}
         </div>
 
@@ -194,7 +194,7 @@ export default function Lab() {
               {status.phase !== "live" && <span>This needs the live Postgres.</span>}
               {key === "own" && !error && !busy && <span role="status">{flagged.length ? `${cap(list(flagged.map((p) => called(p))))} ${flagged.length === 1 ? "has" : "have"} the wrong view now.` : "Every blind is right."}</span>}
             </div>
-            {error && <p className={styles.error} role="alert">Postgres says: {error}</p>}
+            {error && <p className={styles.error} role="alert">{/^(This took|Please leave)/.test(error) ? error : `Postgres says: ${error}`}</p>}
           </div>
         )}
       </section>
