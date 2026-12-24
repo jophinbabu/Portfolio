@@ -1,0 +1,76 @@
+import { dish, SIZE, STEPS } from "./colony.ts";
+
+/** Four lab dishes on a light table. WebGL2 without a library. Draws only when something changes. */
+export type View = { day: number; /** Share of the surface that is grown over, 0 to 1. */ cover: number[]; /** How much water stands on it right now. */ wet: number[]; chosen: number };
+export type Spot = { x: number; y: number; r: number; low: number };
+const HEAD = "#version 300 es\nprecision highp float;\n", DISHES = 4, BASE = "#f3f6f2";
+const lin = (h: string) => [1, 3, 5].map((i) => (parseInt(h.slice(i, i + 2), 16) / 255) ** 2.2);
+const V = `${HEAD}uniform mat4 uView; uniform vec3 uAt; layout(location=0) in vec3 aPos; layout(location=1) in vec3 aNormal; out vec3 vAt, vN; out vec2 vP; void main() { vec3 p = aPos + uAt; vAt = p; vN = aNormal; vP = aPos.xz; gl_Position = uView * vec4(p, 1.); }`;
+const TABLE = `${HEAD}uniform vec4 uDish[${DISHES}]; uniform vec3 uBase; uniform vec2 uRes; in vec3 vAt, vN; in vec2 vP; out vec4 color;
+void main() {
+  vec3 c = uBase; for (int i = 0; i < ${DISHES}; i++) { vec2 q = vAt.xz - uDish[i].xy; float d = length(q), up = uDish[i].z, near = exp(-max(d - .98, 0.) * (5.2 - up * 3.)); c *= mix(vec3(1.), vec3(1., .66, .80), near * .85); c *= 1. - .30 * exp(-pow((length(q - vec2(.05, .08 + up * .3)) - 1.02) * (9. - up * 14.), 2.)) * step(.9, d) - .16 * smoothstep(1.35 + up, .9, length(q - vec2(.1, .16 + up * .5))) * step(1., d); }
+  vec2 e = gl_FragCoord.xy / uRes; c = mix(uBase, c, smoothstep(0., .12, e.y) * smoothstep(1., .9, e.y) * smoothstep(0., .03, e.x) * smoothstep(1., .97, e.x)); color = vec4(pow(c, vec3(1. / 2.2)), 1.);
+}`;
+const AGAR = `${HEAD}uniform sampler2D uQueue, uWhen; uniform float uRow, uCover, uDay, uWet, uSeed; uniform vec3 uEye; in vec3 vAt, vN; in vec2 vP; out vec4 color;
+float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21) + uSeed); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
+vec3 spores(float id) { return id < .3 ? vec3(.045, .052, .026) : id < .55 ? vec3(.10, .15, .055) : id < .8 ? vec3(.055, .15, .125) : vec3(.19, .17, .045); }
+// One layer of drops: middle, size and a small lens.
+vec3 drops(vec2 p, float scale, float much, inout vec3 c) { vec2 g = p * scale, i = floor(g); vec3 hit = vec3(0.); for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) { vec2 k = i + vec2(x, y); float h = hash(k); if (h > much) continue; vec2 m = k + .5 + (vec2(hash(k + 7.1), hash(k + 3.7)) - .5) * .7; float r = .16 + .30 * hash(k + 1.3), d = length(g - m) / r; if (d < 1.) hit = vec3((g - m) / r, 1. - d); } return hit; }
+void main() {
+  float d = length(vP), whole = 1. - smoothstep(1. - fwidth(d), 1. + fwidth(d) * .5, d); if (whole <= 0.) discard; vec3 look = normalize(uEye - vAt); float grain = noise(vP * 9.) * .5 + noise(vP * 31.) * .3 + noise(vP * 90.) * .2;
+  // Light comes from below, through pink agar that climbs a little at the glass.
+  float deep = .80 + .55 * smoothstep(.93, 1., d) + (grain - .5) * .05; vec3 agar = vec3(1.06, 1.02, 1.04) * exp(-vec3(.20, 3.35, 1.42) * deep) + vec3(.035, .004, .016);
+  vec2 uv = vP * .5 + .5; vec4 q = texture(uQueue, uv); float queue = q.x + (noise(vP * 46.) - .5) * .006, soft = max(fwidth(queue) * 1.2, .0025), grown = smoothstep(-soft, soft, uCover - queue) * step(.0005, uCover);
+  float came = texture(uWhen, vec2(clamp(q.x, 0., .996) + .002, uRow)).r, age = max(uDay - came, 0.), week = abs(fract(came / 7.) - .5) * 2.;
+  vec3 dark = spores(q.y) * (.75 + .5 * q.z), young = vec3(.80, .79, .74); float ripe = smoothstep(4., 15., age), ring = smoothstep(.0, .35, week); vec3 mold = mix(young, dark, ripe * (.82 + .18 * ring)); mold = mix(mold, mix(young, dark, .45), (1. - ring) * .38 * ripe); mold = mix(mold, young * .85, smoothstep(.05, .0, q.w) * .5 * ripe);
+  float fuzz = noise(vP * 130.) * .6 + noise(vP * 55. + q.z) * .4, lift = grown * (.4 + .6 * smoothstep(0., 9., age)) + fuzz * .10 * grown; vec3 n = normalize(vec3(-dFdx(lift), 1.2 * fwidth(vP.x) * 34., dFdy(lift))); float top = .62 + .5 * max(dot(n, normalize(vec3(-.45, .8, -.35))), 0.);
+  float cloth = mix(.55, .97, smoothstep(0., 6., age)); vec3 c = mix(agar, mold * top * (.8 + .4 * fuzz) + agar * .05, grown * cloth); c *= 1. - .22 * smoothstep(.05, 0., queue - uCover) * (1. - grown) * step(.0005, uCover);
+  if (uWet > .01) { vec3 a = drops(vP + 3., 9., uWet * .85, c), b = drops(vP * 1.1 + 11., 21., uWet * .7, c); vec3 h = a.z > 0. ? a : b; if (h.z > 0.) { float rim = smoothstep(.0, .22, h.z); c = mix(c * .62, c * 1.12 + vec3(.05, .07, .09), rim); c += vec3(1.) * smoothstep(.34, .0, length(h.xy - vec2(-.32, -.38))) * .85; c += vec3(.35, .42, .5) * smoothstep(.55, .95, dot(normalize(h.xy + 1e-4), vec2(.6, .8))) * (1. - rim) * .4; } }
+  vec3 r = reflect(-look, vec3(0., 1., 0.)); c += vec3(.55) * smoothstep(.06, .0, abs(r.x + .38 + r.z * .2)) * smoothstep(.9, .3, abs(vP.y)) * .12; color = vec4(pow(clamp(c, 0., 1.), vec3(1. / 2.2)), whole);
+}`;
+const GLASS = `${HEAD}uniform vec3 uEye; in vec3 vAt, vN; in vec2 vP; out vec4 color; void main() { vec3 v = normalize(uEye - vAt), n = normalize(vN); if (dot(n, v) < 0.) n = -n; float f = pow(1. - clamp(dot(n, v), 0., 1.), 2.4); vec3 r = reflect(-v, n); float window = smoothstep(.10, .0, abs(r.x + .42)) * smoothstep(-.2, .5, r.y) + .5 * smoothstep(.05, .0, abs(r.x - .55)); float a = .05 + f * .42; color = vec4(mix(vec3(.72, .64, .69), vec3(.93, .82, .88), f) * a + vec3(window * .55), clamp(a + window * .4, 0., 1.)); }`;
+type Program = { id: WebGLProgram; at: (n: string) => WebGLUniformLocation | null };
+type Mesh = { vao: WebGLVertexArrayObject; count: number };
+type M4 = Float32Array;
+const times = (a: M4, b: M4): M4 => { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) for (let k = 0; k < 4; k++) o[c * 4 + r] += a[k * 4 + r] * b[c * 4 + k]; return o; };
+/** Outline of the glass, from the outside of the foot over the rim to the inside. */
+const RIM: [number, number][] = [[1.0, 0], [1.045, 0.02], [1.055, 0.06], [1.055, 0.36], [1.045, 0.385], [1.03, 0.39], [1.015, 0.38], [1.01, 0.35], [1.005, 0.15]];
+
+export class Scene {
+  private gl: WebGL2RenderingContext; private table: Program; private agar: Program; private glass: Program; private plane: Mesh; private disc: Mesh; private wall: Mesh; private queue: WebGLTexture[]; private whenTex: WebGLTexture;
+  private frame = 0; private lost = false; private w = 1; private h = 1; private eye: [number, number, number] = [0, 5, 5]; private view: M4 = new Float32Array(16); private spots: [number, number][] = []; private up = [0, 0, 0, 0]; private now: View = { day: 0, cover: [0, 0, 0, 0], wet: [0, 0, 0, 0], chosen: 0 }; private then = 0; calm = false; onLost: () => void = () => {};
+  constructor(private canvas: HTMLCanvasElement) {
+    const gl = canvas.getContext("webgl2", { antialias: true, alpha: false, powerPreference: "high-performance" }); if (!gl) throw new Error("No WebGL2"); this.gl = gl; this.table = this.program(V, TABLE); this.agar = this.program(V, AGAR); this.glass = this.program(V, GLASS);
+    this.plane = this.mesh([-30, 0, -30, 0, 1, 0, 30, 0, -30, 0, 1, 0, 30, 0, 30, 0, 1, 0, -30, 0, 30, 0, 1, 0], [0, 1, 2, 0, 2, 3]); this.disc = this.mesh([-1.01, 0.14, -1.01, 0, 1, 0, 1.01, 0.14, -1.01, 0, 1, 0, 1.01, 0.14, 1.01, 0, 1, 0, -1.01, 0.14, 1.01, 0, 1, 0], [0, 1, 2, 0, 2, 3]);
+    const p: number[] = [], ix: number[] = [], n = 96; for (let i = 0; i < RIM.length - 1; i++) { const [a, b] = RIM[i], [c, d] = RIM[i + 1], l = Math.hypot(c - a, d - b), nr = (d - b) / l, ny = -(c - a) / l, first = p.length / 6; for (let k = 0; k <= n; k++) { const t = (k / n) * Math.PI * 2, x = Math.cos(t), z = Math.sin(t); p.push(a * x, b, a * z, nr * x, ny, nr * z, c * x, d, c * z, nr * x, ny, nr * z); } for (let k = 0; k < n; k++) { const q = first + k * 2; ix.push(q, q + 1, q + 2, q + 2, q + 1, q + 3); } } this.wall = this.mesh(p, ix);
+    this.queue = [3, 8, 5, 21].map((s) => this.picture(SIZE, SIZE, dish(s).data, gl.RGBA16F, gl.RGBA)); this.whenTex = this.picture(STEPS, DISHES, new Float32Array(STEPS * DISHES).fill(9999), gl.R16F, gl.RED, gl.NEAREST); canvas.addEventListener("webglcontextlost", this.gone);
+  }
+  private gone = (e: Event) => { e.preventDefault(); this.lost = true; this.onLost(); };
+  private program(v: string, f: string): Program {
+    const gl = this.gl, id = gl.createProgram()!; for (const [type, text] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]] as const) { const s = gl.createShader(type)!; gl.shaderSource(s, text); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error(gl.getShaderInfoLog(s) ?? "Shader error"); gl.attachShader(id, s); gl.deleteShader(s); }
+    gl.linkProgram(id); if (!gl.getProgramParameter(id, gl.LINK_STATUS) && !gl.isContextLost()) throw new Error(gl.getProgramInfoLog(id) ?? "Link error"); const found = new Map<string, WebGLUniformLocation | null>(); return { id, at: (n) => { if (!found.has(n)) found.set(n, gl.getUniformLocation(id, n)); return found.get(n)!; } };
+  }
+  private mesh(p: number[], index: number[]): Mesh { const gl = this.gl, vao = gl.createVertexArray()!; gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(p), gl.STATIC_DRAW); for (const [at, from] of [[0, 0], [1, 12]]) { gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 3, gl.FLOAT, false, 24, from); } gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(index), gl.STATIC_DRAW); gl.bindVertexArray(null); return { vao, count: index.length }; }
+  private picture(w: number, h: number, data: Float32Array, inside: number, format: number, filter: number = this.gl.LINEAR): WebGLTexture { const gl = this.gl, t = gl.createTexture()!; gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, inside, w, h, 0, format, gl.FLOAT, data); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, filter], [gl.TEXTURE_MAG_FILTER, filter], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); return t; }
+  /** The days on which each part was grown over, one row per dish. */
+  history(rows: Float32Array[]) { const gl = this.gl, d = new Float32Array(STEPS * DISHES).fill(9999); rows.slice(0, DISHES).forEach((r, k) => d.set(r, k * STEPS)); gl.bindTexture(gl.TEXTURE_2D, this.whenTex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, STEPS, DISHES, 0, gl.RED, gl.FLOAT, d); this.wake(); }
+  show(v: View) { this.now = v; this.wake(); }
+  size(w: number, h: number, dpr: number, many = DISHES): Spot[] {
+    this.w = Math.max(1, w); this.h = Math.max(1, h); const d = Math.min(dpr, 2), cw = Math.round(this.w * d), ch = Math.round(this.h * d); if (this.canvas.width !== cw || this.canvas.height !== ch) { this.canvas.width = cw; this.canvas.height = ch; }
+    const a = this.w / this.h, row = a > 1.55, gap = 2.42, all = [0, 1, 2, 3].slice(0, many); this.spots = row ? all.map((i) => [(i - (many - 1) / 2) * gap, 0]) : all.map((i) => [((i % 2) - 0.5) * 2.42, (Math.floor(i / 2) - 0.5) * 4]);
+    // The camera looks down at a slant, from far away, so that all dishes look alike.
+    const tilt = row ? 0.8 : 0.92, half = Math.min(0.15, 0.2 / a), wide = row ? gap * 3 + 2.35 : 4.75, tall = row ? 2.5 : 6.1, far = Math.max(wide / 2 / half / a, tall / 2 / half), aim = row ? -0.12 : 0.18; this.eye = [0, Math.sin(tilt) * far, Math.cos(tilt) * far + aim]; const c = Math.cos(tilt), s = Math.sin(tilt), turn = new Float32Array([1, 0, 0, 0, 0, c, s, 0, 0, -s, c, 0, 0, 0, 0, 1]), move = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, -this.eye[0], -this.eye[1], -this.eye[2], 1]), n = far * 0.4, f = far * 2.2, lens = new Float32Array([1 / (half * a), 0, 0, 0, 0, 1 / half, 0, 0, 0, 0, -(f + n) / (f - n), -1, 0, 0, (-2 * f * n) / (f - n), 0]); this.view = times(lens, times(turn, move)); this.wake();
+    const at = (x: number, y: number, z: number) => { const v = this.view, q = v[3] * x + v[7] * y + v[11] * z + v[15]; return [(((v[0] * x + v[4] * y + v[8] * z + v[12]) / q) * 0.5 + 0.5) * this.w, (0.5 - ((v[1] * x + v[5] * y + v[9] * z + v[13]) / q) * 0.5) * this.h]; }; return this.spots.map(([x, z]) => { const m = at(x, 0.1, z), e = at(x + 1.06, 0.1, z), b = at(x, 0, z + 1.06); return { x: m[0], y: m[1], r: e[0] - m[0], low: b[1] }; });
+  }
+  private wake() { if (!this.frame && !this.lost) this.frame = requestAnimationFrame(this.tick); }
+  private tick = (t: number) => { this.frame = 0; if (this.lost) return; const dt = this.then ? Math.min(0.05, (t - this.then) / 1000) : 0.016; this.then = t; let busy = false; this.up = this.up.map((u, i) => { const goal = i === this.now.chosen ? 0.26 : 0, next = this.calm ? goal : u + (goal - u) * Math.min(1, dt * 9); if (Math.abs(goal - next) < 0.002) return goal; busy = true; return next; }); this.draw(); if (busy) this.wake(); else this.then = 0; };
+  private draw() {
+    if (!this.spots.length) return; const gl = this.gl, v = this.now, put = (p: Program) => { gl.useProgram(p.id); gl.uniformMatrix4fv(p.at("uView"), false, this.view); }, go = (m: Mesh) => { gl.bindVertexArray(m.vao); gl.drawElements(gl.TRIANGLES, m.count, gl.UNSIGNED_INT, 0); }; gl.viewport(0, 0, this.canvas.width, this.canvas.height); gl.clearColor(1, 1, 1, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.depthMask(true);
+    put(this.table); gl.uniform3f(this.table.at("uAt"), 0, 0, 0); gl.uniform3fv(this.table.at("uBase"), lin(BASE)); gl.uniform2f(this.table.at("uRes"), this.canvas.width, this.canvas.height); gl.uniform4fv(this.table.at("uDish"), [0, 1, 2, 3].flatMap((i) => (this.spots[i] ? [...this.spots[i], this.up[i], 0] : [999, 999, 0, 0]))); go(this.plane);
+    put(this.agar); gl.uniform3f(this.agar.at("uEye"), ...this.eye); gl.uniform1i(this.agar.at("uQueue"), 0); gl.uniform1i(this.agar.at("uWhen"), 1); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, this.whenTex); gl.activeTexture(gl.TEXTURE0); gl.uniform1f(this.agar.at("uDay"), v.day);
+    gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE); this.spots.forEach(([x, z], i) => { gl.bindTexture(gl.TEXTURE_2D, this.queue[i]); gl.uniform3f(this.agar.at("uAt"), x, this.up[i], z); gl.uniform1f(this.agar.at("uRow"), (i + 0.5) / DISHES); gl.uniform1f(this.agar.at("uCover"), v.cover[i] ?? 0); gl.uniform1f(this.agar.at("uWet"), v.wet[i] ?? 0); gl.uniform1f(this.agar.at("uSeed"), i * 0.137); go(this.disc); }); gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE);
+    put(this.glass); gl.uniform3f(this.glass.at("uEye"), ...this.eye); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); this.spots.forEach(([x, z], i) => { gl.uniform3f(this.glass.at("uAt"), x, this.up[i], z); go(this.wall); }); gl.depthMask(true); gl.disable(gl.BLEND); gl.bindVertexArray(null);
+  }
+  free3d() { cancelAnimationFrame(this.frame); this.frame = 0; this.lost = true; this.canvas.removeEventListener("webglcontextlost", this.gone); }
+}
