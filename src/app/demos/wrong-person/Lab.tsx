@@ -28,7 +28,8 @@ function Mark({ ok }: { ok: boolean }) {
   );
 }
 
-export default function Lab() {
+/** `open` is the version on the homepage, which is not written for one company. */
+export default function Lab({ open = false }: { open?: boolean }) {
   const { status, start, ask, get, own } = useAnswers();
   const [who, setWho] = useState<PersonId>("nobody");
   const [key, setKey] = useState("none");
@@ -201,7 +202,7 @@ export default function Lab() {
 
       <section className={styles.team} aria-labelledby="team">
         <h2 id="team">Which two would you check?</h2>
-        <p>Your job page says that every change is checked as at least two roles. Good rule. Here are twelve ways to get one access rule wrong. Choose who you log in as.</p>
+        <p>{open ? "Checking every change as two people is a good start. But which two?" : "Your job page says that every change is checked as at least two roles. Good rule."} Here are twelve ways to get one access rule wrong. Choose who you log in as.</p>
         <div className={styles.pickers} role="group" aria-label="Check as these people">
           {PEOPLE.map((p) => (
             <button key={p.id} type="button" aria-pressed={team.includes(p.id)} onClick={() => setTeam((t) => (t.includes(p.id) ? t.filter((x) => x !== p.id) : [...t, p.id]))}>

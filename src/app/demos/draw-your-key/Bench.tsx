@@ -22,7 +22,8 @@ const heatOf = (m: Measure) => { const good = m.said.filter((s) => !s).length ||
 function wrongWord(words: string[]): Mistake { const at = Math.floor(Math.random() * words.length); let w = words[at]; while (w === words[at]) w = WORDS[Math.floor(Math.random() * WORDS.length)]; const now = words.map((x, i) => (i === at ? w : x)); return { at, words: now, passes: checks(now) }; }
 function swapped(words: string[]): Mistake { let a = 0, b = 0; while (words[a] === words[b]) { a = Math.floor(Math.random() * words.length); b = Math.floor(Math.random() * words.length); } const now = [...words]; [now[a], now[b]] = [now[b], now[a]]; return { at: Math.min(a, b), and: Math.max(a, b), words: now, passes: checks(now) }; }
 
-export default function Bench() {
+/** `open` is the version on the homepage, which is not written for one company. */
+export default function Bench({ open = false }: { open?: boolean }) {
   const stage = useRef<HTMLDivElement>(null), canvas = useRef<HTMLCanvasElement>(null), panel = useRef<HTMLDivElement>(null), heading = useRef<HTMLHeadingElement>(null), scene = useRef<Scene | null>(null), line = useRef<Point[]>([]), pen = useRef<{ x: number; y: number; id: number } | null>(null), own = useRef(0), run = useRef(0), stage3 = useRef<Step>("draw");
   const [step, setStep] = useState<Step>("draw"), [flat, setFlat] = useState(false), [size, setSize] = useState({ w: 800, h: 500 }), [points, setPoints] = useState<Point[]>([]), [mine, setMine] = useState<"sample" | "page" | "hand">("sample"), [m, setM] = useState<Measure>(() => measure([]));
   const [words, setWords] = useState<string[]>([]), [ready, setReady] = useState(0), [purse, setPurse] = useState<Wallet | null>(null), [bad, setBad] = useState<Mistake | null>(null), [other, setOther] = useState<Wallet | null>(null), [busy, setBusy] = useState(false), [tally, setTally] = useState({ caught: 0, slipped: 0 }), [many, setMany] = useState<{ twelve: number; twentyfour: number } | null>(null);
@@ -97,9 +98,9 @@ export default function Bench() {
 
         {step === "draw" && <>
           <h1 ref={heading} tabIndex={-1}>Draw a line. It becomes your key.</h1>
-          <p>Mintlayer&apos;s new wallet app lets people add their own chance to the recovery phrase by drawing. But how much chance is in a line? Four guessers try to say each point before it comes.</p>
+          <p>{open ? "Some wallet apps let people" : "Mintlayer's new wallet app lets people"} add their own chance to the recovery phrase by drawing. But how much chance is in a line? Four guessers try to say each point before it comes.</p>
           <dl className={styles.bars}>
-            <div><dt>Counting points, as the app does today</dt><dd>{m.counted} bits</dd><span className={styles.bar}><i style={{ width: `${counted}%` }} className={styles.plain} /></span></div>
+            <div><dt>{open ? "Counting points, 2 bits for each" : "Counting points, as the app does today"}</dt><dd>{m.counted} bits</dd><span className={styles.bar}><i style={{ width: `${counted}%` }} className={styles.plain} /></span></div>
             <div><dt>What the best guesser leaves</dt><dd>{m.bits} bits</dd><span className={styles.bar}><i style={{ clipPath: `inset(0 ${100 - real}% 0 0)` }} className={styles.temper} /></span></div>
           </dl>
           <p className={styles.small}>Twelve words need {NEED} bits. Bare steel marks a point that a guesser saw coming.</p>
@@ -112,7 +113,7 @@ export default function Bench() {
           <h2 ref={heading} tabIndex={-1}>Twelve words are twelve cuts.</h2>
           <p>Every word has a number from 1 to {number(WORDS.length)}. That number is the depth of its cut. The words are all it takes to open the wallet.</p>
           {wordList}
-          <dl className={styles.purse}><div><dt>Your Mintlayer test address</dt><dd>{purse?.mintlayer ?? "Working it out"}</dd></div><div><dt>Your Bitcoin test address, from the same words</dt><dd>{purse?.bitcoin ?? "Working it out"}</dd></div></dl>
+          <dl className={styles.purse}><div><dt>{open ? "Your test address" : "Your Mintlayer test address"}</dt><dd>{purse?.mintlayer ?? "Working it out"}</dd></div><div><dt>Your Bitcoin test address, from the same words</dt><dd>{purse?.bitcoin ?? "Working it out"}</dd></div></dl>
           <div className={styles.row}><button type="button" className={styles.main} disabled={busy || !purse} onClick={() => void insert()}>Put it in the lock</button><button type="button" onClick={startOver}>Draw again</button></div>
           <p className={styles.small}>Made in this browser and sent nowhere. Use it for the test networks only. Never type a real recovery phrase into a web page. This page has no box for one.</p>
         </>}

@@ -4,14 +4,14 @@ import { useState, useSyncExternalStore } from "react";
 import { before, log, now, STEPS, watch, type Step } from "./lib/visit";
 import styles from "./leak.module.css";
 
-const PATH = "/demos/does-your-agent-leak/mcp", URL_ = `https://jophinbabu.in${PATH}`;
 /** Calls the real MCP server the way an agent would. */
-export function Ask() {
+export function Ask({ open = false }: { open?: boolean }) {
+  const path = `/${open ? "play" : "demos"}/does-your-agent-leak/mcp`;
   const [names, setNames] = useState("github, postgres, slack"), [reply, setReply] = useState<{ text: string; time: number } | null>(null), [busy, setBusy] = useState(false);
   const ask = async () => {
     setBusy(true); const from = performance.now(), version = "2026-07-28";
     try {
-      const r = await fetch(PATH, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json, text/event-stream", "MCP-Protocol-Version": version, "Mcp-Method": "tools/call", "Mcp-Name": "check_agent_for_leaks" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "check_agent_for_leaks", arguments: { servers: names.split(",").map((n) => n.trim()).filter(Boolean) }, _meta: { "io.modelcontextprotocol/protocolVersion": version, "io.modelcontextprotocol/clientInfo": { name: "demo-page", version: "1.0.0" }, "io.modelcontextprotocol/clientCapabilities": {} } } }) });
+      const r = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json, text/event-stream", "MCP-Protocol-Version": version, "Mcp-Method": "tools/call", "Mcp-Name": "check_agent_for_leaks" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "check_agent_for_leaks", arguments: { servers: names.split(",").map((n) => n.trim()).filter(Boolean) }, _meta: { "io.modelcontextprotocol/protocolVersion": version, "io.modelcontextprotocol/clientInfo": { name: "demo-page", version: "1.0.0" }, "io.modelcontextprotocol/clientCapabilities": {} } } }) });
       const j = await r.json(); setReply({ text: j.result?.content?.[0]?.text ?? j.error?.message ?? "No answer", time: Math.round(performance.now() - from) }); log("mcp_tried");
     } catch { setReply({ text: "No answer. Check your connection and ask again.", time: 0 }); }
     setBusy(false);
@@ -21,8 +21,8 @@ export function Ask() {
       <div>
         <h2 id="ask-title">Your agent can ask too</h2>
         <p>The same check runs as an MCP server. Add it to Claude Code, and it can test a new tool before you connect it.</p>
-        <pre tabIndex={0} aria-label="Command for Claude Code"><code>{`claude mcp add --transport http leak-check \\\n  ${URL_}`}</code></pre>
-        <p>AI assistants can read about it in <a href="/demos/does-your-agent-leak/llms.txt">llms.txt</a>. It speaks the newest version of the protocol, from July 2026, and the older ones.</p>
+        <pre tabIndex={0} aria-label="Command for Claude Code"><code>{`claude mcp add --transport http leak-check \\\n  https://jophinbabu.in${path}`}</code></pre>
+        <p>{!open && <>AI assistants can read about it in <a href="/demos/does-your-agent-leak/llms.txt">llms.txt</a>. </>}It speaks the newest version of the protocol, from July 2026, and the older ones.</p>
       </div>
       <div className={styles.console}>
         <form onSubmit={(e) => { e.preventDefault(); ask(); }}><label htmlFor="ask">Ask about these servers</label><div><input id="ask" value={names} onChange={(e) => setNames(e.target.value)} autoComplete="off" /><button type="submit" className={styles.go} disabled={busy}>{busy ? "Asking" : "Ask"}</button></div></form>

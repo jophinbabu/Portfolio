@@ -5,10 +5,16 @@ import { Pause, Play as PlayIcon } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
+/** The first two are large. */
 const TILES = [
   { slug: "bloodlink", title: "Follow one bag of blood", note: "A small BloodLink. Try to give the bag to the wrong patient." },
   { slug: "guilty-part", title: "The guilty part", note: "A broken crane comes apart in the air to find its own fault." },
+  { slug: "still-waiting", title: "Still waiting", note: "The lab has finished. Find out why the doctor sees nothing." },
+  { slug: "wrong-person", title: "Log in as the wrong person", note: "A building that is a real database. Who can see too much?" },
+  { slug: "does-your-agent-leak", title: "Does your agent leak?", note: "Pick the tools of an AI agent and see if a stranger can empty it." },
   { slug: "the-shadow-stays", title: "The shadow stays", note: "10,000 people, no names, and one patient you can still find." },
+  { slug: "draw-your-key", title: "Draw your own key", note: "Draw a line. It becomes a steel key with twelve secret words." },
+  { slug: "wet-hours", title: "Wet hours", note: "Four dishes grow the mold of one summer in Dubai." },
   { slug: "quiet-shelf", title: "The quiet shelf", note: "A dark store lit only by its sales. One shelf goes silent." },
   { slug: "unroll-the-cup", title: "Unroll the cup", note: "Put a café name on a paper cup, then unroll it for the printer." },
 ];

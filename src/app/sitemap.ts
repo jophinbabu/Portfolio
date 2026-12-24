@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const DEMOS = ["bloodlink", "guilty-part", "the-shadow-stays", "quiet-shelf", "unroll-the-cup"];
+const DEMOS = ["bloodlink", "guilty-part", "the-shadow-stays", "quiet-shelf", "unroll-the-cup", "still-waiting", "wrong-person", "does-your-agent-leak", "draw-your-key", "wet-hours"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();

@@ -30,7 +30,7 @@ function run(name: unknown, args: unknown): { content: { type: "text"; text: str
 }
 
 export function OPTIONS() { return new Response(null, { status: 204, headers: HEADERS }); }
-export function GET() { return new Response("This is an MCP server. Send POST requests, or open /demos/does-your-agent-leak in a browser.", { status: 405, headers: { ...HEADERS, Allow: "POST, OPTIONS" } }); }
+export function GET() { return new Response("This is an MCP server. Send POST requests, or open the page of this demo in a browser.", { status: 405, headers: { ...HEADERS, Allow: "POST, OPTIONS" } }); }
 export async function POST(request: Request) {
   const text = await request.text(); if (text.length > 60_000) return fail(null, -32600, "The request is too long.", 413);
   let call: Call; try { call = JSON.parse(text); } catch { return fail(null, -32700, "The body must be JSON.", 400); }
