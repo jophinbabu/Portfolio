@@ -105,13 +105,28 @@ html[data-theme="dark"] .icon-sun { display: block; }
 /* Play: moving previews of the demos */
 .play { padding-block: 2.75rem 1rem; }
 .play-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem 1rem; }
-.play-tiles li:nth-child(-n + 2) { grid-column: span 2; }
-.play-tiles li:nth-child(n + 3) .card-title { font-size: 1.1875rem; line-height: 1.25; }
-.play-tiles li:nth-child(n + 3) .card-note { font-size: 1rem; line-height: 1.45; }
+.play-why { margin: -.5rem 0 1.5rem; color: var(--muted); }
+.play-tiles li:nth-child(-n + 4) { grid-column: span 2; }
+.play-tiles li:nth-child(n + 5) .card-title { font-size: 1.1875rem; line-height: 1.25; }
+.play-tiles li:nth-child(n + 5) .card-note { font-size: 1rem; line-height: 1.45; }
 .play-tiles .card-stage { aspect-ratio: 3 / 2; }
 .play-tiles video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .play-pause { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; background: none; border: 0; color: inherit; font: 600 1.0625rem/1.2 var(--font); cursor: pointer; white-space: nowrap; }
 .play-pause:hover { text-decoration: underline; text-underline-offset: .35em; }
+
+/* The problem behind each demo */
+.reasons { padding-block: clamp(2.5rem, 6vw, 5rem); }
+.reasons h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 800; letter-spacing: -.045em; }
+.reasons-lede { max-width: 40rem; margin-top: 1.25rem; font-size: 1.25rem; line-height: 1.5; color: var(--muted); }
+.reasons li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; margin-top: clamp(3rem, 7vw, 5.5rem); }
+.reasons-film { display: block; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 6px; background: var(--panel); }
+.reasons-film video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.reasons h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 800; letter-spacing: -.035em; }
+.reasons h2 a { text-decoration: none; }
+.reasons h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .15em; }
+.reasons h3 { margin-top: 1.25rem; font-size: 1.0625rem; font-weight: 700; letter-spacing: 0; }
+.reasons li p { margin-top: .2rem; max-width: 60ch; }
+.reasons .arrow-link { margin-top: 1rem; min-height: 44px; align-items: center; }
 
 /* Selected work cards */
 .selected { padding-block: 2.75rem 2rem; }
@@ -261,9 +276,11 @@ html[data-theme="dark"] .icon-sun { display: block; }
   .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .hero-copy { padding: 2.5rem 0 0; }
   .hero-art { height: 92vw; max-height: 520px; }
-  .cards { grid-template-columns: minmax(0, 1fr); }
+  .cards, .reasons li { grid-template-columns: minmax(0, 1fr); }
+  .reasons li { gap: 1.25rem; }
   .play-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem .75rem; }
-  .play-tiles li:nth-child(n + 3) .card-title { font-size: 1.0625rem; }
+  .play-tiles li:nth-child(n + 3) { grid-column: auto; }
+  .play-tiles li:nth-child(n + 3) .card-title { font-size: 1.0625rem; line-height: 1.25; }
   .play-tiles li:nth-child(n + 3) :is(.card-arrow, .card-note) { display: none; }
   .roadguard, .pair, .more, .contact-grid, .shopchat-copy, .lead-job, .jobs { grid-template-columns: minmax(0, 1fr); }
   .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }

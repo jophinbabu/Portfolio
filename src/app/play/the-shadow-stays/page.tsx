@@ -57,7 +57,7 @@ export default function Page() {
           <span>Built with TypeScript, React, Next.js, Node.js and WebGL by Jophin Babu.</span>
           <a href="mailto:jophin735@gmail.com">jophin735@gmail.com</a>
           <a href="https://wa.me/917356066391" target="_blank" rel="noopener noreferrer">WhatsApp +91 73560 66391</a>
-          <Link href="/#play">More to play with</Link>
+          <Link href="/play">More demos, and the problem behind each</Link>
         </p>
       </section>
     </main>
