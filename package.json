@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "predev": "node scripts/postgres-files.mjs",
+    "predev": "node scripts/postgres-files.mjs && node scripts/python-files.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/postgres-files.mjs",
+    "prebuild": "node scripts/postgres-files.mjs && node scripts/python-files.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
@@ -27,6 +27,7 @@
     "@fontsource-variable/funnel-sans": "^5.3.1",
     "@fontsource-variable/gabarito": "^5.3.1",
     "@fontsource-variable/geist-mono": "^5.3.1",
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
     "@fontsource-variable/instrument-sans": "^5.3.1",
     "@fontsource-variable/jost": "^5.3.1",
     "@fontsource-variable/karla": "^5.3.1",
@@ -44,6 +45,7 @@
     "@fontsource/aref-ruqaa": "^5.3.1",
     "@fontsource/barlow": "^5.3.1",
     "@fontsource/barlow-semi-condensed": "^5.3.1",
+    "@fontsource/bowlby-one": "^5.3.1",
     "@fontsource/covered-by-your-grace": "^5.3.1",
     "@fontsource/lalezar": "^5.3.1",
     "@fontsource/rozha-one": "^5.3.1",
@@ -56,15 +58,18 @@
     "@vercel/analytics": "^1.6.1",
     "lucide-react": "^0.577.0",
     "next": "16.1.6",
+    "pyodide": "^314.0.8",
     "react": "19.2.3",
     "react-dom": "19.2.3",
-    "simple-icons": "^16.41.0"
+    "simple-icons": "^16.41.0",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@mintlayer/wasm-lib": "^1.4.0",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/three": "^0.188.0",
     "eslint": "^9",
     "eslint-config-next": "16.1.6",
     "typescript": "^5"

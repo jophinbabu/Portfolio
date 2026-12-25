@@ -45,3 +45,5 @@ next-env.d.ts
 
 # packed from node_modules before each build
 /public/demos/wrong-person/pg/
+/public/demos/pay-once/py/
+__pycache__/
