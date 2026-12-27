@@ -1,0 +1,130 @@
+.page {
+  --desk: #b9cfc0; --paper: #fdfffd; --bar: #dcf0e2; --ink: #11281e; --soft: #456154; --rule: #a9c4b3; --pen: #3420b8; --lamp: #2a0f86; --glow: #fff0a6; --bad: #b8112c;
+  --holes: clamp(1.35rem, 4vw, 3rem); --side: clamp(1rem, 4.2vw, 4.2rem);
+  --mono: "Chivo Mono Variable", ui-monospace, monospace;
+  background: var(--desk); color: var(--ink); font-family: "Chivo Variable", "Helvetica Neue", sans-serif; font-size: 1.0625rem; line-height: 1.55; overflow-x: clip;
+}
+.page h1, .page h2, .page h3, .page p, .page ul, .page ol, .page dl, .page dd, .page pre, .page fieldset { margin: 0; }
+.page ul { padding: 0; list-style: none; }
+.page h1, .page h2 { font-weight: 850; letter-spacing: -.03em; line-height: 1; text-wrap: balance; }
+.page h2 { font-size: clamp(1.9rem, 3.6vw, 3rem); }
+.page h3 { font-weight: 750; font-size: 1.35rem; line-height: 1.2; letter-spacing: -.01em; }
+.page a { color: inherit; font-weight: 600; text-underline-offset: .18em; }
+.page button { font: inherit; color: inherit; cursor: pointer; }
+.page code, .page pre, .sheet, .blob { font-family: var(--mono); font-variant-ligatures: none; }
+.page :focus-visible { outline: 3px solid var(--pen); outline-offset: 3px; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.strip { font-size: .86rem; padding: .6rem 1.2rem; text-align: center; text-wrap: balance; }
+.lead { max-width: 64ch; font-size: clamp(1.05rem, 1.35vw, 1.22rem); color: var(--soft); }
+.small { font-size: .92rem; color: var(--soft); max-width: 62ch; }
+
+/* The whole page is one long sheet of printer paper, with holes on both sides. */
+.paper { position: relative; max-width: 78rem; margin: 0 auto; background: var(--paper); padding: 0 var(--holes); }
+.paper::before, .paper::after {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: var(--holes);
+  background: radial-gradient(circle, var(--desk) calc(var(--holes) * .19), #0000 calc(var(--holes) * .19 + .7px)) 0 0 / 100% 2.4rem repeat-y; border-right: 1px dashed var(--rule);
+}
+.paper::after { inset: 0 0 0 auto; border-right: 0; border-left: 1px dashed var(--rule); }
+.paper > section { padding: clamp(2.8rem, 7vw, 5.6rem) var(--side); }
+.paper > section + section { border-top: 2px dashed var(--rule); }
+
+/* The log. Both layers hold both kinds of writing, so every row has the same height in both. */
+.paper > .top { padding-top: clamp(1.8rem, 4vw, 3.2rem); display: grid; justify-items: start; gap: 1rem; }
+.top h1 { font-size: clamp(2.35rem, 5.3vw, 4.5rem); max-width: 21ch; }
+.sheet { --x: 108%; --y: 112%; --r: 9.6rem; position: relative; justify-self: stretch; margin: .9rem calc(var(--side) * -1) 0; overflow: clip; touch-action: pan-y; font-family: var(--mono); font-size: clamp(1rem, 1.35vw, 1.14rem); line-height: 1.35; }
+.print > div, .lit > div { display: grid; grid-template-columns: 9.8rem minmax(0, 1fr) 12.5rem; gap: 0 1.2rem; align-items: center; min-height: 2.95rem; padding: .3rem var(--side); }
+.print > div:nth-child(odd) { background: var(--bar); }
+.sheet dt { color: var(--soft); }
+.sheet dd { display: grid; min-width: 0; overflow-wrap: anywhere; font-weight: 500; }
+.sheet dd > span { grid-area: 1 / 1; align-self: center; }
+.sheet .author { font-size: .86em; font-weight: 400; color: var(--soft); }
+.pen { font-family: "Nanum Pen Script", cursive; font-size: 1.62em; line-height: .92; font-weight: 400; }
+.author .pen { font-size: 1.75em; }
+.print .pen { visibility: hidden; }
+.lit { position: absolute; inset: 0; background: var(--lamp); color: #b3a4ee; clip-path: circle(var(--r) at var(--x) var(--y)); transition: clip-path 1.1s cubic-bezier(.3, .7, .2, 1); pointer-events: none; }
+.lit > div:nth-child(odd) { background: #331899; }
+.sheet .lit dt, .sheet .lit .author { color: #b3a4ee; }
+.lit .theirs .typed, .lit .author .typed { visibility: hidden; }
+.sheet .lit .theirs dt, .sheet .lit .theirs .pen { color: var(--glow); }
+.ring { position: absolute; left: var(--x); top: var(--y); width: calc(var(--r) * 2); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; border: 5px solid var(--ink); box-shadow: 0 0 0 2px var(--paper), 0 0 2.6rem #4a25d680; pointer-events: none; transition: left 1.1s cubic-bezier(.3, .7, .2, 1), top 1.1s cubic-bezier(.3, .7, .2, 1); }
+.sheet[data-held] .lit, .sheet[data-held] .ring { transition: none; }
+.sheet[data-all="true"] .lit { clip-path: circle(150% at var(--x) var(--y)); transition: clip-path .7s ease-out; }
+.sheet[data-all="true"] .ring { opacity: 0; }
+
+.page .switch, .ready button { background: none; border: 2px solid var(--ink); border-radius: 3px; padding: .5rem .95rem; font-weight: 600; line-height: 1.3; }
+.page .switch:hover, .ready button:hover { background: var(--bar); }
+.page .switch[aria-pressed="true"] { background: var(--lamp); border-color: var(--lamp); color: #fff; }
+
+/* The attacker's desk. */
+.attack { display: grid; gap: 1rem; }
+.pens { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 1.4rem clamp(1.6rem, 3.6vw, 3.4rem); margin-top: 1rem; }
+.pens fieldset { border: 0; padding: 0; display: grid; align-content: start; gap: .35rem; min-width: 0; }
+.pens legend, .write > label, .yours label { font-weight: 700; padding: 0; margin-bottom: .5rem; display: block; }
+.pens fieldset label { display: flex; align-items: center; gap: .55rem; min-height: 1.9rem; cursor: pointer; }
+.pens input { accent-color: var(--pen); width: 1.15rem; height: 1.15rem; margin: 0; }
+.write textarea { width: 100%; display: block; resize: vertical; border: 0; border-bottom: 2px solid var(--pen); border-radius: 0; background: #f1effc; color: var(--pen); font: 400 2rem/1.05 "Nanum Pen Script", cursive; padding: .7rem .9rem .5rem; min-height: 5.6rem; }
+.ready { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+.page .ready button { border-width: 1.5px; padding: .32rem .7rem; font-size: .95rem; font-weight: 500; }
+.page .ready button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.answers { margin-top: 1.6rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(2rem, 5vw, 4.5rem); }
+.answers article { display: grid; grid-template-rows: subgrid; grid-row: span 4; align-content: start; gap: .8rem; min-width: 0; }
+.answers article > p { color: var(--soft); max-width: 52ch; }
+.page .answers .blob { color: var(--ink); font-size: .98rem; line-height: 1.6; overflow-wrap: anywhere; }
+.form li { display: flex; justify-content: space-between; gap: 1rem; padding: .42rem 0; border-bottom: 1.5px solid var(--rule); }
+.form b { font-family: var(--mono); font-weight: 700; }
+.page .out { background: var(--bar); padding: 1.1rem 1.25rem 1.2rem; display: grid; align-content: start; gap: .3rem; animation: print .55s steps(9) both; }
+.page .out p { font-size: clamp(1.3rem, 2.1vw, 1.7rem); font-weight: 750; line-height: 1.18; letter-spacing: -.015em; }
+.out strong { font-weight: 500; }
+.page .out[data-wrong="true"] { background: var(--bad); color: #fff; }
+@keyframes print { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+
+/* The test. */
+.test { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+.yours { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.6rem clamp(1.6rem, 4vw, 3.6rem); margin-top: .8rem; }
+.yours textarea { width: 100%; display: block; resize: vertical; font: 500 .9rem/1.5 var(--mono); color: var(--ink); background: #f2f8f4; border: 1.5px solid var(--rule); border-radius: 3px; padding: .9rem 1rem; margin-bottom: .7rem; }
+.yours > div:last-child { display: grid; align-content: start; justify-items: start; gap: .8rem; }
+.found { display: grid; gap: .1rem; }
+.found li { font: 400 1.75rem/1.1 "Nanum Pen Script", cursive; color: var(--pen); overflow-wrap: anywhere; }
+.hint { font-weight: 600; }
+.page .main { background: var(--ink); color: var(--paper); border: 0; border-radius: 3px; padding: .8rem 1.25rem; font-weight: 650; }
+.page .main:hover { background: #1f4735; }
+.run { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.6rem; margin-top: 1.4rem; }
+.page .run ol { padding-left: 1.3rem; list-style: decimal; display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem clamp(2.4rem, 4vw, 3.6rem); }
+.run li::marker { font-weight: 800; }
+.page pre { background: repeating-linear-gradient(var(--bar) 0 3.2em, #f2f8f4 3.2em 6.4em); padding: 0 1.1rem; font-size: .88rem; line-height: 1.6; overflow-x: auto; tab-size: 4; }
+.run pre { margin-bottom: .7rem; }
+
+.guard { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 1.8rem clamp(1.6rem, 4vw, 3.6rem); align-items: start; }
+.guard > div { display: grid; gap: .9rem; }
+
+.real { display: grid; gap: 1.8rem; }
+.real ul { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem clamp(2rem, 5vw, 4.5rem); }
+.real b { display: block; font-size: 1.2rem; line-height: 1.3; margin-bottom: .2rem; }
+.real a { white-space: nowrap; }
+
+.honest { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4rem clamp(2rem, 5vw, 4.5rem); }
+.honest h2 { font-size: 1.7rem; margin-bottom: .9rem; }
+.page .honest ul { display: grid; gap: .7rem; padding-left: 1.1rem; list-style: square; }
+.contact { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; }
+.contact span { flex-basis: 100%; }
+
+@media (max-width: 860px) {
+  .sheet { --r: 6.6rem; }
+  .print > div, .lit > div { grid-template-columns: minmax(0, 1fr) auto; min-height: 4rem; padding-block: .5rem; align-content: center; }
+  .sheet dt { font-size: .85rem; }
+  .sheet dd { grid-row: 2; grid-column: 1 / -1; }
+  .sheet .author { grid-row: 1; grid-column: 2; font-size: .78rem; text-align: right; }
+  .ring { border-width: 4px; }
+  .pens { grid-template-columns: 1fr 1fr; }
+  .write { grid-column: 1 / -1; }
+  .answers, .yours, .page .run ol, .guard, .real ul, .honest { grid-template-columns: minmax(0, 1fr); }
+  .answers { gap: 2.4rem; }
+  .answers article { grid-template-rows: none; grid-row: auto; }
+  .real a { white-space: normal; }
+}
+@media (max-width: 460px) { .pens { grid-template-columns: 1fr; } .write textarea { font-size: 1.75rem; } .write textarea { min-height: 7rem; } }
+@media (prefers-reduced-motion: reduce) {
+  .page .lit, .page .ring { transition: none !important; }
+  .page .out { animation: none; }
+}
+@media (forced-colors: active) { .out { border: 2px solid; } }
