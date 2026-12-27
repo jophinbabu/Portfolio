@@ -37,13 +37,14 @@ export default function Page() {
           <ul>
             <li>1,000 random processes. After the fixes, no request gets stuck in any of them.</li>
             <li>The finished script plays the same requests as the town, more than 500 of them, and ends each one the same way. Google&apos;s services were replaced by stand-ins that complain when something is saved without a lock.</li>
+            <li>The access request example ran once in a real Google account, on 27 December 2026: the no, the correction, the deputy and the last email all worked. That run also showed me two mistakes, and both are fixed.</li>
             <li>The rules are fixed. The same process always gives the same answer, and no AI model is asked.</li>
           </ul>
         </div>
         <div>
           <h2>Not checked</h2>
           <ul>
-            <li>The script has not run in a real Google account yet. Please try it with a copy and with your own addresses first.</li>
+            <li>In that Google run, one person played every role, and I started the daily check by hand. Please try it with a copy and with your own addresses first.</li>
             <li>I do not know your processes, and I do not say that they have these gaps. The rider example is invented. Its topics come from your public job posts.</li>
             <li>Steps run one after the other here. Two steps at the same time, or a different way for a large amount, are not in it.</li>
           </ul>

@@ -165,7 +165,7 @@ test("the files are safe for strange names, and there is no script while a gap i
 
 test("the page is honest about what it is", () => {
   const page = readFileSync(new URL("../src/app/demos/until-somebody-says-no/page.tsx", import.meta.url), "utf8"), lab = readFileSync(new URL("../src/app/demos/until-somebody-says-no/Lab.tsx", import.meta.url), "utf8");
-  for (const s of ["This is not an official Snoonu page", "The processes are invented", "has not run in a real Google account yet", "I do not say that they have these gaps", "no AI model is asked", "robots: { index: false"]) assert.ok(page.includes(s), s);
+  for (const s of ["This is not an official Snoonu page", "The processes are invented", "ran once in a real Google account", "one person played every role", "I do not say that they have these gaps", "no AI model is asked", "robots: { index: false"]) assert.ok(page.includes(s), s);
   assert.doesNotMatch(page + lab, /[—–·→]/);
 });
 
@@ -179,4 +179,22 @@ test("riders stay on the roads: every way starts and ends where it should", () =
       for (const [x, z] of path) assert.ok(roads.some((r) => Math.abs(x - r.x) <= r.w / 2 + .01 && Math.abs(z - r.z) <= r.d / 2 + .31), `${x} ${z} is not on a road`);
     });
   }
+});
+
+test("the browser can only call the functions that are meant for it", () => {
+  // google.script.run may call every function at the top level whose name does not end with _.
+  const names = [...script(fixAll(EXAMPLES[0])).matchAll(/^function (\w+)\(/gm)].map((m) => m[1]);
+  assert.deepEqual(names.filter((n) => !n.endsWith("_")).sort(), ["answer", "doGet", "everyMorning", "newRequest", "setup"]);
+  assert.ok(names.length > 15);
+});
+
+test("when the deputy was asked too, the record does not pretend to know who answered", () => {
+  const g = google(fixAll(EXAMPLES[1])), [one, two] = fixAll(EXAMPLES[1]).steps;
+  g.ask();
+  assert.ok(g.open(g.mails.at(-1)!).includes(`<b>${one.who}</b>, your task`));
+  for (let i = 0; i < 9 && g.row().with === "main"; i++) g.morning();
+  assert.equal(g.row().with, "backup");
+  assert.ok(g.open(g.mails.at(-1)!).includes(`<b>${one.who} or ${one.backup}</b>, your task`));
+  g.answer(g.mails.at(-1)!, "yes"); g.answer(g.mails.at(-1)!, "yes");
+  assert.deepEqual(g.sheets.get("Log")!.slice(-2).map((r) => [r[2], r[3]]), [[`${one.who} or ${one.backup}`, "said yes"], [two.who, "said yes"]]);
 });

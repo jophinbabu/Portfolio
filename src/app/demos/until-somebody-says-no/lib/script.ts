@@ -61,7 +61,7 @@ function setup() {
 /** Opening a link only shows a page. It never decides, because mail scanners open links too. */
 function doGet(e) {
   const id = (e && e.parameter && e.parameter.id) || "", key = (e && e.parameter && e.parameter.key) || "";
-  return HtmlService.createHtmlOutput(id ? answerPage(id, key) : requestPage()).setTitle(NAME).addMetaTag("viewport", "width=device-width, initial-scale=1");
+  return HtmlService.createHtmlOutput(id ? answerPage_(id, key) : requestPage_()).setTitle(NAME).addMetaTag("viewport", "width=device-width, initial-scale=1");
 }
 
 /** Called by the button on the request page. */
@@ -69,76 +69,79 @@ function newRequest(from, text) {
   from = String(from || "").trim(); text = String(text || "").trim();
   if (!/^[^@\\s,;<>]+@[^@\\s,;<>]+\\.[^@\\s,;<>]+$/.test(from)) return "Please write a correct email address.";
   if (!text) return "Please write what you need.";
-  return locked(() => {
+  return locked_(() => {
     const row = { id: Utilities.getUuid().slice(0, 8), created: new Date(), from: from, text: text.slice(0, 2000), status: "open", rounds: {} };
-    enter(row, 0);
-    log(row, ASKS, "sent the request");
-    save(row);
-    mail(row);
+    enter_(row, 0);
+    log_(row, ASKS, "sent the request");
+    save_(row);
+    mail_(row);
     return "Thank you. Your request has the number " + row.id + ".";
   });
 }
 
 /** Called by a button on the answer page. choice is "yes", "no" or "again". */
 function answer(id, key, choice, note) {
-  return locked(() => {
-    const row = find(id); // read again inside the lock, so two clicks cannot count twice
+  return locked_(() => {
+    const row = find_(id); // read again inside the lock, so two clicks cannot count twice
     if (!row || row.status !== "open" || !key || row.key !== key) return "This request was already answered, or the link is old.";
     note = String(note || "").trim().slice(0, 1000);
     const step = STEPS[row.step], correcting = row.step === -1;
     if (correcting !== (choice === "again") || ["yes", "no", "again"].indexOf(choice) < 0) return "This answer does not fit here.";
     if (correcting) {
       if (note) row.text = note;
-      log(row, ASKS, "corrected the request");
-      enter(row, 0);
+      log_(row, ASKS, "corrected the request");
+      enter_(row, 0);
     } else if (choice === "yes") {
-      log(row, step.who, step.check ? "said yes" : "is done", note);
+      log_(row, name_(row, step), step.check ? "said yes" : "is done", note);
       row.reason = "";
-      if (row.step + 1 < STEPS.length) enter(row, row.step + 1); else finish(row, "done");
+      if (row.step + 1 < STEPS.length) enter_(row, row.step + 1); else finish_(row, "done");
     } else {
       if (!note) return "Please write the reason. " + ASKS + " will read it.";
       row.reason = note;
-      log(row, step.who, step.check ? "said no" : "could not do it", note);
+      log_(row, name_(row, step), step.check ? "said no" : "could not do it", note);
       const used = row.rounds[row.step] || 0;
       if ((step.no === "start" || step.no === "prev") && used < step.rounds) {
         row.rounds[row.step] = used + 1;
-        enter(row, step.no === "start" || row.step === 0 ? -1 : row.step - 1);
-      } else finish(row, "stopped");
+        enter_(row, step.no === "start" || row.step === 0 ? -1 : row.step - 1);
+      } else finish_(row, "stopped");
     }
-    save(row);
-    mail(row);
+    save_(row);
+    mail_(row);
     return "Thank you. Your answer is saved.";
   });
 }
 
 /** Runs once a day: sends what could not be sent, passes late requests on and reminds. */
 function everyMorning() {
-  rows().filter((r) => r.status === "open" || r.mail === "waiting").forEach((r) => locked(() => {
-    const row = find(r.id); // somebody may have answered in the meantime
-    if (row.mail === "waiting") { mail(row); return; }
+  rows_().filter((r) => r.status === "open" || r.mail === "waiting").forEach((r) => locked_(() => {
+    const row = find_(r.id); // somebody may have answered in the meantime
+    if (row.mail === "waiting") { mail_(row); return; }
     if (row.status !== "open") return;
-    const step = STEPS[row.step], late = workdays(row.since, new Date());
+    const step = STEPS[row.step], late = workdays_(row.since, new Date());
     if (step ? !step.days || late < step.days : late < CORRECT_DAYS) return;
-    if (!step && row.with === "reminded") { row.reason = "No answer from the person who asked."; log(row, "Script", "stopped the request", row.reason); finish(row, "stopped"); }
-    else if (step && step.backup && row.with === "main") { row.with = "backup"; log(row, "Script", "passed it to " + step.backup); }
-    else { if (!step) row.with = "reminded"; log(row, "Script", "sent a reminder"); }
+    if (!step && row.with === "reminded") { row.reason = "No answer from the person who asked."; log_(row, "Script", "stopped the request", row.reason); finish_(row, "stopped"); }
+    else if (step && step.backup && row.with === "main") { row.with = "backup"; log_(row, "Script", "passed it to " + step.backup); }
+    else { if (!step) row.with = "reminded"; log_(row, "Script", "sent a reminder"); }
     row.since = new Date();
-    save(row);
-    mail(row);
+    save_(row);
+    mail_(row);
   }));
 }
 
-function enter(row, step) { row.step = step; row.key = Utilities.getUuid(); row.since = new Date(); row.with = "main"; }
-function finish(row, status) { row.status = status; row.key = ""; }
+// The names below end with _ on purpose. Without it, everybody who can open the web app could call them from the browser.
+/** After the deputy is asked, both people have the same link. The script cannot know who used it, so it names both. */
+function name_(row, step) { return row.with === "backup" ? step.who + " or " + step.backup : step.who; }
+function enter_(row, step) { row.step = step; row.key = Utilities.getUuid(); row.since = new Date(); row.with = "main"; }
+function finish_(row, status) { row.status = status; row.key = ""; }
 
 /** One at a time. Everything is written before the next one may start. */
-function locked(work) {
+function locked_(work) {
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try { return work(); } finally { SpreadsheetApp.flush(); lock.releaseLock(); }
 }
 
-function workdays(from, to) {
+function workdays_(from, to) {
   const day = new Date(from), end = new Date(to);
   day.setHours(12, 0, 0, 0); end.setHours(12, 0, 0, 0);
   let n = 0;
@@ -146,27 +149,27 @@ function workdays(from, to) {
   return n;
 }
 
-function sheet(name) { return SpreadsheetApp.getActiveSpreadsheet().getSheetByName(name); }
-function rows() {
-  return sheet("Requests").getDataRange().getValues().slice(1).map((values, i) => {
+function sheet_(name) { return SpreadsheetApp.getActiveSpreadsheet().getSheetByName(name); }
+function rows_() {
+  return sheet_("Requests").getDataRange().getValues().slice(1).map((values, i) => {
     const row = { line: i + 2 };
     COLUMNS.forEach((c, n) => { row[c] = values[n]; });
     row.id = String(row.id); row.step = Number(row.step); row.rounds = JSON.parse(row.rounds || "{}");
     return row;
   });
 }
-function find(id) { return rows().filter((r) => r.id === String(id))[0]; }
+function find_(id) { return rows_().filter((r) => r.id === String(id))[0]; }
 
 /** A text that starts with = would run as a formula in the sheet. */
-function plain(v) { return typeof v === "string" && /^[=+\\-@\\t]/.test(v) ? "'" + v : v; }
-function save(row) {
-  const s = sheet("Requests"), values = COLUMNS.map((c) => (c === "rounds" ? JSON.stringify(row.rounds) : c === "id" ? "'" + row.id : plain(row[c] === undefined ? "" : row[c])));
+function plain_(v) { return typeof v === "string" && /^[=+\\-@\\t]/.test(v) ? "'" + v : v; }
+function save_(row) {
+  const s = sheet_("Requests"), values = COLUMNS.map((c) => (c === "rounds" ? JSON.stringify(row.rounds) : c === "id" ? "'" + row.id : plain_(row[c] === undefined ? "" : row[c])));
   if (!row.line) row.line = s.getLastRow() + 1;
   s.getRange(row.line, 1, 1, values.length).setValues([values]);
 }
-function log(row, who, what, note) { sheet("Log").appendRow([new Date(), "'" + row.id, plain(who), plain(what), plain(note || "")]); }
+function log_(row, who, what, note) { sheet_("Log").appendRow([new Date(), "'" + row.id, plain_(who), plain_(what), plain_(note || "")]); }
 
-function mail(row) {
+function mail_(row) {
   const step = STEPS[row.step], link = PAGE + "?id=" + encodeURIComponent(row.id) + "&key=" + encodeURIComponent(row.key);
   let to = row.from, subject = NAME + " " + row.id, body;
   if (row.status === "done") body = "Your request is finished.";
@@ -183,30 +186,30 @@ function mail(row) {
     MailApp.sendEmail(to, subject, body);
     row.mail = "sent";
   } catch (error) {
-    log(row, "Script", "could not send the email, tries again tomorrow", String(error));
+    log_(row, "Script", "could not send the email, tries again tomorrow", String(error));
   }
-  save(row);
+  save_(row);
 }
 
-function safe(s) { return String(s).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";"); }
-function inside(v) { return JSON.stringify(String(v)).replace(/</g, "\\\\u003c"); }
-function page(body, code) {
+function safe_(s) { return String(s).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";"); }
+function inside_(v) { return JSON.stringify(String(v)).replace(/</g, "\\\\u003c"); }
+function page_(body, code) {
   return "<!DOCTYPE html><html><head><base target='_top'><style>body{font:17px/1.5 sans-serif;max-width:34em;margin:2em auto;padding:0 1em}textarea,input{font:inherit;width:100%;box-sizing:border-box;padding:.5em}button{font:inherit;padding:.6em 1.2em;margin:.8em .6em 0 0}pre{white-space:pre-wrap;font:inherit;background:#eee;padding:.8em}</style></head><body><h1>"
-    + safe(NAME) + "</h1><div id='box'>" + body + "</div><p id='say' role='status'></p><script>"
+    + safe_(NAME) + "</h1><div id='box'>" + body + "</div><p id='say' role='status'></p><script>"
     + "function send(name,args){document.querySelectorAll('button').forEach(function(b){b.disabled=true});google.script.run.withSuccessHandler(function(t){document.getElementById('say').textContent=t;if(/^Thank/.test(t))document.getElementById('box').remove();else document.querySelectorAll('button').forEach(function(b){b.disabled=false})}).withFailureHandler(function(e){document.getElementById('say').textContent='That did not work. Please try again. '+e.message;document.querySelectorAll('button').forEach(function(b){b.disabled=false})})[name].apply(null,args)}"
     + code + "</" + "script></body></html>";
 }
-function requestPage() {
-  return page("<p><label>Your email<input id='from' type='email'></label></p><p><label>What do you need?<textarea id='text' rows='6'></textarea></label></p><button onclick='go()'>Send the request</button>",
+function requestPage_() {
+  return page_("<p><label>Your email<input id='from' type='email'></label></p><p><label>What do you need?<textarea id='text' rows='6'></textarea></label></p><button onclick='go()'>Send the request</button>",
     "function go(){send('newRequest',[document.getElementById('from').value,document.getElementById('text').value])}");
 }
-function answerPage(id, key) {
-  const row = find(id);
-  if (!row || row.status !== "open" || !key || row.key !== key) return page("<p>This request was already answered, or the link is old.</p>", "");
-  const step = STEPS[row.step], why = row.reason ? "<p>It came back. Reason: " + safe(row.reason) + "</p>" : "", button = (choice, label) => "<button onclick='go(\\"" + choice + "\\")'>" + label + "</button>";
-  const code = "function go(c){send('answer',[" + inside(id) + "," + inside(key) + ",c,document.getElementById('note').value])}";
-  if (!step) return page("<p>Please correct your request.</p>" + why + "<textarea id='note' rows='8'>" + safe(row.text) + "</textarea>" + button("again", "Send it again"), code);
-  return page("<p><b>" + safe(step.who) + "</b>, your task: " + safe(step.task) + ".</p>" + why + "<pre>" + safe(row.text) + "</pre><p><label>Note, or the reason for a no<textarea id='note' rows='3'></textarea></label></p>"
+function answerPage_(id, key) {
+  const row = find_(id);
+  if (!row || row.status !== "open" || !key || row.key !== key) return page_("<p>This request was already answered, or the link is old.</p>", "");
+  const step = STEPS[row.step], why = row.reason ? "<p>It came back. Reason: " + safe_(row.reason) + "</p>" : "", button = (choice, label) => "<button onclick='go(\\"" + choice + "\\")'>" + label + "</button>";
+  const code = "function go(c){send('answer',[" + inside_(id) + "," + inside_(key) + ",c,document.getElementById('note').value])}";
+  if (!step) return page_("<p>Please correct your request.</p>" + why + "<textarea id='note' rows='8'>" + safe_(row.text) + "</textarea>" + button("again", "Send it again"), code);
+  return page_("<p><b>" + safe_(name_(row, step)) + "</b>, your task: " + safe_(step.task) + ".</p>" + why + "<pre>" + safe_(row.text) + "</pre><p><label>Note, or the reason for a no<textarea id='note' rows='3'></textarea></label></p>"
     + button("yes", step.check ? "Yes" : "Done") + button("no", step.check ? "No" : "Not possible"), code);
 }
 `;
