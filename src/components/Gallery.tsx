@@ -43,7 +43,7 @@ export default function Gallery({ title, shots, preview = [], children }: Props)
         {children}
         <button type="button" className="button button-view" onClick={() => open(0)} aria-label={`View ${title} screenshots`}>
           <Expand size={18} aria-hidden />
-          {shots.length > 1 ? `View all ${shots.length} images` : "View full image"}
+          {shots.length > 1 ? <span><span className="wide-only">View all </span>{shots.length} images</span> : "View full image"}
         </button>
       </div>
       <dialog

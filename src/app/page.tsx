@@ -67,6 +67,8 @@ function External({ href, label, children }: { href: string; label?: string; chi
   );
 }
 
+const Arrow = () => <svg className="card-arrow" viewBox="0 0 24 24" aria-hidden><path d="M7 17 17 7M8 7h9v9" /></svg>;
+
 export default function Home() {
   return (
     <>
@@ -197,22 +199,19 @@ export default function Home() {
 
           <div className="more">
             <article id="trading">
-              <h3>Tata Trading AI</h3>
+              <h3><a href="https://tatasteel-ai-prediciton-model.vercel.app" target="_blank" rel="noopener noreferrer">Tata Trading AI<Arrow /></a></h3>
               <p>Trading signals for the Indian stock market from a LightGBM model trained on 33 technical indicators.</p>
               <p className="stack">Python, LightGBM, FastAPI, React</p>
-              <p><External href="https://tatasteel-ai-prediciton-model.vercel.app">Open Tata Trading AI</External></p>
             </article>
             <article id="rag">
-              <h3>Gemini Hybrid RAG</h3>
+              <h3><a href="https://gemini-hybrid-rag.streamlit.app/" target="_blank" rel="noopener noreferrer">Gemini Hybrid RAG<Arrow /></a></h3>
               <p>Answers questions about a PDF and cites the passages it used, combining meaning and keyword search.</p>
               <p className="stack">Python, Google Gemini, Qdrant</p>
-              <p><External href="https://gemini-hybrid-rag.streamlit.app/">Open Gemini Hybrid RAG</External></p>
             </article>
             <article id="paisawise">
-              <h3>PaisaWise</h3>
+              <h3><a href="https://github.com/jophinbabu/PaisaWise" target="_blank" rel="noopener noreferrer">PaisaWise<Arrow /></a></h3>
               <p>Forecasts an organisation&apos;s budget for the next quarter from its past spending, using a Random Forest model.</p>
               <p className="stack">Python, Scikit-learn</p>
-              <p><External href="https://github.com/jophinbabu/PaisaWise">View PaisaWise code</External></p>
             </article>
             <article id="seating">
               <h3>Automatic Exam Seating</h3>
@@ -244,7 +243,7 @@ export default function Home() {
                 {skills.map(([skill, used]) => (
                   <div key={skill}>
                     <dt>{skill}</dt>
-                    <dd>{used.map(([name, href], i) => <span key={name}>{i > 0 && ", "}<a href={href}>{name}</a></span>)}</dd>
+                    <dd>{used.map(([name, href], i) => <span key={name}><a href={href}>{name}</a>{i < used.length - 1 && ", "}</span>)}</dd>
                   </div>
                 ))}
               </dl>

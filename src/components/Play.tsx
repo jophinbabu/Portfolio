@@ -34,10 +34,10 @@ export default function Play() {
         <h2 id="play-title">Play with my work</h2>
         <button type="button" className="play-pause" onClick={() => setMoving(!moving)}>
           {moving ? <Pause size={18} aria-hidden /> : <PlayIcon size={18} aria-hidden />}
-          {moving ? "Pause previews" : "Play previews"}
+          <span>{moving ? "Pause previews" : "Play previews"}</span>
         </button>
       </div>
-      <p className="play-why">Each one starts with a real problem. <Link className="text-link" href="/play">See all {DEMOS.length} demos, with the problem and the solution</Link></p>
+      <p className="play-why">Each one starts with a real problem. <Link className="text-link" href="/play">See all {DEMOS.length} demos</Link></p>
       <ul className="play-tiles" ref={list}>
         {DEMOS.slice(0, 4).map((t) => (
           <li key={t.slug}>
