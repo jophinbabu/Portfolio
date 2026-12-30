@@ -8,7 +8,6 @@ import Window from "@/components/Window";
 import { portfolioAssets } from "@/lib/portfolioAssets";
 import { shots } from "@/lib/shots";
 
-const { bloodlink } = portfolioAssets.projects;
 
 const experience = [
   {
@@ -82,7 +81,7 @@ export default function Home() {
             <p className="status">Open to work in Bengaluru, Kochi and the UAE</p>
             <h1 id="hero-title"><span className="line"><span>Jophin</span></span><span className="line"><span>Babu</span></span></h1>
             <p className="hero-lede">
-              Software engineer building web and mobile apps. Systems I built are used daily by 1,000+ staff
+              Frontend developer building web and mobile apps. Systems I built are used daily by 1,000+ staff
               at Amala Hospital.
             </p>
             <div className="button-row">
@@ -119,18 +118,11 @@ export default function Home() {
                 <Link className="button button-try" href="/play/bloodlink">Try a small version</Link>
               </Gallery>
             </div>
-            <div className="phones">
-              <div className="phone phone-front"><Image src={bloodlink[0]} alt="BloodLink sign-in screen" fill sizes="320px" /></div>
-              <div className="phone"><Image src={bloodlink[1]} alt="BloodLink component separation record" fill sizes="280px" /></div>
-            </div>
+            <Image className="blood-screen" src="/work/bloodlink-components.jpg" alt="BloodLink listing the red cells, plasma and platelets of one donation, each with its batch, expiry and volume" width={639} height={342} sizes="(max-width: 1080px) 90vw, 620px" />
           </article>
 
+          <div className="duo">
           <article id="hr" className="panel hr">
-            <div className="hr-stage">
-              <div className="phone hr-phone"><Image src="/hr/home.png" alt="HR app home screen with its modules" fill sizes="320px" /></div>
-              <Image className="hr-detail hr-detail-trend" src="/hr/detail-trend.png" alt="Attendance trend rising from 72% to 84% over a week" width={636} height={362} sizes="420px" />
-              <Image className="hr-detail hr-detail-count" src="/hr/detail-count.png" alt="Daily attendance count, with more than 1,000 people present each day" width={636} height={346} sizes="420px" />
-            </div>
             <div className="hr-copy">
               <h3>Hospital HR app</h3>
               <p>
@@ -140,6 +132,7 @@ export default function Home() {
               <p className="stack">React Native, REST APIs</p>
               <Gallery title="Hospital HR app" shots={shots.hr} />
             </div>
+            <div className="screen"><Image src="/work/hr-roster.png" alt="Duty rosters in the HR app, one for each department, with how often each repeats" width={720} height={948} sizes="(max-width: 820px) 80vw, 440px" /></div>
           </article>
 
           <article id="shopchat" className="panel shopchat">
@@ -156,14 +149,9 @@ export default function Home() {
               </a>
             </Gallery>
             </div>
-            <div className="shopchat-stage">
-              <div className="window">
-                <Image src="/shopchat/landing.png" alt="ShopChat home page with a sample order ticket" width={1360} height={860} sizes="(max-width: 820px) 90vw, 760px" />
-              </div>
-              <div className="phone stage-phone stage-phone-a"><Image src="/shopchat/store.png" alt="A customer's view of a shop menu" fill sizes="240px" /></div>
-              <div className="phone stage-phone stage-phone-b"><Image src="/shopchat/menu.png" alt="Adding a menu from a photo" fill sizes="240px" /></div>
-            </div>
+            <div className="screen"><Image src="/work/shopchat-store.png" alt="A customer's view of a shop menu, with an Add button for each item" width={390} height={560} sizes="(max-width: 820px) 80vw, 340px" /></div>
           </article>
+          </div>
 
           <div className="pair">
             <article id="roadguard">
@@ -226,7 +214,7 @@ export default function Home() {
           <div className="about-grid">
             <div className="about-copy">
               <p>
-                I&apos;m a software engineer from Thrissur, Kerala, now based in Bengaluru. I finished my B.Tech in
+                I&apos;m a frontend developer from Thrissur, Kerala, now based in Bengaluru. I finished my B.Tech in
                 Computer Science at Christ College of Engineering in 2025, then spent over a year at Jescon
                 Technologies building the mobile apps behind Amala Hospital&apos;s blood bank and HR.
               </p>

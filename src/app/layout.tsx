@@ -16,19 +16,19 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: "/" },
   verification: { google: "c7_fJiu7wfwL-eQShLCz7myTnPmbaRNumAjvwHCIKy0" },
-  icons: { icon: "/logo.svg", apple: "/logo.svg" },
+  icons: { icon: "/logo.svg", apple: "/apple-icon.png" },
   openGraph: {
     title,
     description,
     url: "/",
     siteName: "Jophin Babu",
     type: "website",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Jophin Babu, frontend developer" }],
+    images: [{ url: "/share.jpg", width: 1200, height: 630, alt: "Jophin Babu, frontend developer" }],
   },
-  twitter: { card: "summary_large_image", title, description, images: ["/og.png"] },
+  twitter: { card: "summary_large_image", title, description, images: ["/share.jpg"] },
 };
 
-export const viewport: Viewport = { themeColor: "#f4f0e9" };
+export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

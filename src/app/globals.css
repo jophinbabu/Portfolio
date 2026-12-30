@@ -175,42 +175,32 @@ html[data-theme="dark"] .icon-sun { display: block; }
 .stack { margin-top: .75rem; color: var(--muted); }
 .stack + p { margin-top: .75rem; }
 
-.shopchat { display: grid; grid-template-columns: 5fr 7fr; gap: 2rem clamp(1.5rem, 4vw, 3.5rem); align-items: center; background: var(--shop); color: var(--shop-ink); padding: clamp(1.75rem, 4vw, 3.5rem); }
+.shopchat { background: var(--shop); color: var(--shop-ink); }
 /* The "Open ShopChat" link covers the whole panel; the image buttons sit above it. */
 .shopchat { position: relative; }
 .shopchat .button-solid::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
 .shopchat .button-view { position: relative; z-index: 3; }
-.shopchat:has(.button-solid:hover) .window { outline: 4px solid var(--shop-ink); }
 .shopchat .stack { color: var(--shop-muted); }
-.shopchat-stage { position: relative; padding: 0 8% 3.5rem 17%; }
-.window { border-radius: var(--r); overflow: hidden; box-shadow: 0 24px 48px -16px rgb(80 50 0 / .45); }
-.window img { width: 100%; height: auto; }
-.phone.stage-phone { position: absolute; width: 21%; bottom: 0; margin: 0; aspect-ratio: 390 / 844; box-shadow: 0 20px 36px -12px rgb(60 38 0 / .5); }
-.stage-phone-a { left: 0; }
-.stage-phone-b { right: 0; }
-.shopchat .gallery { margin-top: 1.5rem; }
 
-.bloodlink { display: grid; grid-template-columns: 5fr 6fr; gap: 2rem; background: var(--blood); color: #fff; min-height: 560px; }
-.bloodlink-copy { padding: clamp(1.75rem, 4vw, 3.5rem); padding-right: 0; align-self: center; }
+
+/* BloodLink leads the section. The other two share a row below it. */
+.bloodlink { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; padding: clamp(1.75rem, 4vw, 3.5rem); background: var(--blood); color: #fff; }
+.bloodlink h3 { font-size: clamp(2.75rem, 5.4vw, 4.5rem); letter-spacing: -.045em; }
+.blood-screen { width: 100%; height: auto; padding: clamp(.5rem, 1.4vw, 1.1rem); border-radius: 14px; background: #fff; }
 .bloodlink .stack { color: #c3d8ef; }
-.bloodlink .gallery { margin-top: 1.5rem; }
-.facts { margin: 2rem 0; }
+.panel .gallery { margin-top: 1.5rem; }
+.facts { margin: 1.75rem 0; }
 .facts div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .7rem 0; border-top: 1px solid rgb(255 255 255 / .25); }
 .facts dd { font-size: 1.5rem; font-weight: 600; }
-.phones { position: relative; display: flex; justify-content: center; align-items: flex-start; padding: 3.5rem 1.5rem 0; }
-.phone { position: relative; flex: 0 1 240px; aspect-ratio: 9 / 19; margin: 5.5rem 0 -4rem; border: 6px solid #0a1628; border-radius: 28px; overflow: hidden; background: #fff; }
-.phone img { object-fit: cover; object-position: top; }
-.phone-front { z-index: 1; flex-basis: 280px; margin: 0 -24px -6rem 0; }
-
-.hr { display: grid; grid-template-columns: 7fr 5fr; background: var(--people); color: #fff; }
-.hr-copy { align-self: center; padding: clamp(1.75rem, 4vw, 3.5rem) clamp(1.75rem, 4vw, 3.5rem) clamp(1.75rem, 4vw, 3.5rem) 1rem; }
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+.duo .panel { display: flex; flex-direction: column; margin: 0; padding: clamp(1.75rem, 3.4vw, 2.75rem) clamp(1.75rem, 3.4vw, 2.75rem) 0; }
+.hr { background: var(--people); color: #fff; }
 .hr .stack { color: #f3cfe3; }
-.hr .gallery { margin-top: 1.5rem; }
-.hr-stage { position: relative; min-height: 560px; }
-.phone.hr-phone { position: absolute; left: 8%; top: 3.5rem; width: 300px; margin: 0; }
-.hr-detail { position: absolute; width: 50%; height: auto; border-radius: var(--r); box-shadow: 0 22px 44px -14px rgb(30 0 20 / .6); }
-.hr-detail-trend { right: 6%; top: 6.5rem; }
-.hr-detail-count { right: 2%; top: 23.5rem; }
+/* One screen, large enough to read. It runs off the bottom of its panel. */
+.screen { width: min(100%, 420px); height: 400px; margin: 2.25rem auto 0; border: 7px solid #0a1628; border-bottom: 0; border-radius: 34px 34px 0 0; overflow: hidden; background: #fff; }
+.duo > :first-child .screen, .duo > :last-child .screen { margin-top: auto; }
+.duo .gallery { margin-bottom: 2.25rem; }
+.screen img { width: 100%; height: auto; }
 
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(3rem, 5vw, 4rem) clamp(2rem, 4vw, 3.5rem); margin-top: clamp(3rem, 6vw, 5rem); }
 .shot { position: relative; aspect-ratio: 4 / 3; margin-bottom: 1.5rem; border-radius: var(--r); overflow: hidden; background: var(--panel); }
@@ -252,12 +242,7 @@ html[data-theme="dark"] .icon-sun { display: block; }
 .copyright { margin-top: 3rem; padding-block: 1.75rem; font-size: 1rem; }
 
 @media (max-width: 1080px) {
-  .bloodlink, .hr, .shopchat { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .bloodlink-copy.bloodlink-copy { padding: clamp(1.75rem, 4vw, 3.5rem); }
-  .phones { max-height: 480px; overflow: hidden; padding-top: 1rem; }
-  .hr-copy { padding: clamp(1.75rem, 4vw, 3.5rem); }
-  .hr-stage { order: 1; min-height: 540px; }
-  .phone.hr-phone { top: 1rem; }
+  .bloodlink { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 820px) {
   .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
@@ -279,7 +264,7 @@ html[data-theme="dark"] .icon-sun { display: block; }
   .play-tiles .card-title { font-size: 1.0625rem; }
   .play-tiles :is(.card-arrow, .card-note) { display: none; }
   .more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pair, .contact-grid, .lead-job, .jobs { grid-template-columns: minmax(0, 1fr); }
+  .duo, .pair, .contact-grid, .lead-job, .jobs { grid-template-columns: minmax(0, 1fr); }
   .menu-button { display: grid; }
   .site-nav { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; gap: 0; padding: .5rem 1.5rem 1.25rem; background: var(--bg); border-top: 1px solid var(--line); box-shadow: 0 18px 24px -12px rgb(0 0 0 / .25); }
   .site-nav[data-open="true"] { display: flex; }
@@ -290,9 +275,16 @@ html[data-theme="dark"] .icon-sun { display: block; }
   .status { font-size: min(4vw, 1rem); white-space: nowrap; }
   .hero-lede { font-size: min(4.6vw, 1.125rem); }
   .hero .button-row { gap: 1rem 1.5rem; }
-  .bloodlink-copy.bloodlink-copy, .hr-copy, .shopchat { padding: 1.5rem 1.25rem; }
-  .section-head { align-items: center; margin-bottom: 1rem; }
-  .section-head h2 { font-size: min(9.4vw, 2.25rem); white-space: nowrap; }
+  .bloodlink { padding: 1.5rem 1.25rem 1.25rem; }
+  .facts { display: grid; grid-template-columns: repeat(3, auto); gap: .75rem; margin: 1.25rem 0; }
+  .facts div { flex-direction: column-reverse; justify-content: flex-end; gap: 0; padding: .6rem 0 0; }
+  .facts dt { font-size: .9375rem; line-height: 1.3; }
+  .blood-screen { padding: .25rem; }
+  .duo .panel { padding: 1.5rem 1.25rem 0; }
+  .screen { height: 330px; border-width: 6px; border-radius: 28px 28px 0 0; }
+  .duo .gallery { margin-bottom: 1.5rem; }
+  .section-head { align-items: center; gap: .25rem; margin-bottom: 1rem; }
+  .section-head h2 { font-size: min(8.7vw, 2.25rem); white-space: nowrap; }
   .play-pause { width: 44px; justify-content: center; flex: none; }
   .play-pause span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .wide-only { display: none; }
@@ -309,23 +301,6 @@ html[data-theme="dark"] .icon-sun { display: block; }
   .more { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
   .site-header-row { gap: .5rem; }
   .header-actions { gap: .125rem; }
-  .phone { border-width: 4px; border-radius: 20px; }
-  .work, .about, .experience { padding-block: 3.25rem; }
-  .facts { display: grid; grid-template-columns: repeat(3, auto); gap: .75rem; margin: 1.25rem 0; }
-  .facts div { flex-direction: column-reverse; justify-content: flex-end; gap: 0; padding: .6rem 0 0; }
-  .facts dt { font-size: .9375rem; line-height: 1.3; }
-  .phones { padding: 0 1.25rem; max-height: 300px; }
-  .bloodlink .phone { flex-basis: 150px; margin-top: 2.5rem; }
-  .bloodlink .phone-front { flex-basis: 175px; margin: 0 -16px 0 0; }
-  .shopchat-stage { padding: 0 0 8.5rem; margin-top: 1.75rem; }
-  .phone.stage-phone { width: 34%; margin: 0; }
-  .stage-phone-a { left: 12%; }
-  .stage-phone-b { right: 12%; }
-  .hr-stage { min-height: 380px; }
-  .phone.hr-phone { width: 190px; left: 1.25rem; top: .5rem; }
-  .hr-detail { width: 60%; }
-  .hr-detail-trend { right: 1rem; top: 5.5rem; }
-  .hr-detail-count { right: 1rem; top: 15.5rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

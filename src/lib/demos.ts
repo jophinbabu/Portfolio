@@ -1,6 +1,6 @@
 export type Demo = { slug: string; title: string; note: string; problem: string; solution: string };
 
-/** All demos, in order. The first four are on the homepage. The problem and the solution are on /play. */
+/** All demos, in the order of /play. The homepage picks its own in Play.tsx and Window.tsx. */
 export const DEMOS: Demo[] = [
   {
     slug: "bloodlink", title: "Follow one bag of blood", note: "A small BloodLink. Try to give the bag to the wrong patient.",
