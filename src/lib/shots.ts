@@ -1,7 +1,7 @@
 import type { Shot } from "@/components/Gallery";
 import { portfolioAssets } from "./portfolioAssets";
 
-const { bloodlink, roadguard, tataTrading, bigChat } = portfolioAssets.projects;
+const { bloodlink, roadguard, bigChat } = portfolioAssets.projects;
 
 export const shots = {
   shopchat: [
@@ -42,5 +42,4 @@ export const shots = {
     { src: bigChat[2], alt: "BigChat sign-in page", width: 1024, height: 488 },
     { src: bigChat[0], alt: "BigChat home screen", width: 1024, height: 480 },
   ],
-  trading: [{ src: tataTrading, alt: "Tata Trading AI dashboard", width: 1024, height: 489 }],
 } satisfies Record<string, Shot[]>;

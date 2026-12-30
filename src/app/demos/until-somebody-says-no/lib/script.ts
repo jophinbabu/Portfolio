@@ -13,16 +13,16 @@ export const MANIFEST = `{
 `;
 
 /** The Apps Script for one process. Only for a process where nothing gets stuck. */
-export function script(p: Process): string {
+export function script(p: Process, from = "/demos/until-somebody-says-no"): string {
   if (!p.steps.length || test(p).stuck) throw new Error("This process still has gaps.");
   const steps = p.steps.map((s, i) => `  { who: ${text(s.who.trim())}, email: "step${i + 1}@example.com", task: ${text(s.what.trim())}, check: ${s.check},
     days: ${s.days}, backup: ${text(s.backup.trim())}, backupEmail: "backup${i + 1}@example.com", no: ${text(s.no)}, rounds: ${s.rounds} },`).join("\n");
-  return HEAD.replace("%TITLE%", () => comment(p.name || "Request")).replace("%NAME%", () => text(p.name || "Request")).replace("%ASKS%", () => text(p.start.trim() || "The person who asks")).replace("%STEPS%", () => steps) + BODY;
+  return HEAD.replace("%FROM%", () => from).replace("%TITLE%", () => comment(p.name || "Request")).replace("%NAME%", () => text(p.name || "Request")).replace("%ASKS%", () => text(p.start.trim() || "The person who asks")).replace("%STEPS%", () => steps) + BODY;
 }
 
 const HEAD = `/**
  * %TITLE%
- * Made at jophinbabu.in/demos/until-somebody-says-no by Jophin Babu. Try it with a copy first.
+ * Made at jophinbabu.in%FROM% by Jophin Babu. Try it with a copy first.
  *
  * How to start
  * 1. Open a new Google Sheet, then Extensions, Apps Script. Paste this file into Code.gs.

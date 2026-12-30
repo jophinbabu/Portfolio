@@ -1,6 +1,6 @@
 export type Demo = { slug: string; title: string; note: string; problem: string; solution: string };
 
-/** The demos on the homepage, in order. The first four are large. The problem and the solution are on /play. */
+/** All demos, in order. The first four are on the homepage. The problem and the solution are on /play. */
 export const DEMOS: Demo[] = [
   {
     slug: "bloodlink", title: "Follow one bag of blood", note: "A small BloodLink. Try to give the bag to the wrong patient.",
@@ -13,6 +13,11 @@ export const DEMOS: Demo[] = [
     solution: "The mechanic describes the fault in his own language. The page asks a few questions, rules out parts with each answer, and gives the office a job card in English with the right spare part.",
   },
   {
+    slug: "one-late-plane", title: "One late plane", note: "It keeps its parking stand. Find room for the next ones.",
+    problem: "A plane that leaves late keeps its parking stand. The next plane lands, finds the stand taken and waits on the taxiway, and then that one is late too.",
+    solution: "The page plays the evening forward and finds the clash before it happens. It compares the possible stand changes by the time all passengers lose, and changes nothing until a person approves a plan.",
+  },
+  {
     slug: "pay-once", title: "Try to make it pay twice", note: "Attack a payout job and watch which version loses money.",
     problem: "Once a week, one job pays every seller on a marketplace. If it runs twice, or the power fails halfway, sellers get too much or nothing at all.",
     solution: "A payout job that saves every payout before any money moves, and gives each transfer a name, so the bank can refuse to pay it again. It ends with the right amounts in all 64 mixes of six troubles.",
@@ -23,6 +28,16 @@ export const DEMOS: Demo[] = [
     solution: "The page holds the calls against a map of 74 devices and the 12 boxes behind them. It shows the most likely cause and picks the next question that removes the most doubt.",
   },
   {
+    slug: "zero-returns", title: "Zero returns is not good news", note: "Twenty bottles, all sold. See who came too late.",
+    problem: "A shop sells all its fresh juice and nothing comes back, so the report looks perfect. The people who came later and found an empty shelf are not in it, and the next order is too small again.",
+    solution: "One more column fixes it: the time of the last sale. With it, the plan estimates how many people came too late and orders for them as well.",
+  },
+  {
+    slug: "until-somebody-says-no", title: "It works until somebody says no", note: "A process map as a town. Send a rider and see where he gets stuck.",
+    problem: "A process map shows the day when everybody says yes. When somebody says no, or is on holiday, the request gets stuck and nobody notices.",
+    solution: "The page sends a request through every way the process can go and shows each place where it stops. When all gaps are closed, it writes the finished Google Apps Script.",
+  },
+  {
     slug: "still-waiting", title: "Still waiting", note: "The lab has finished. Find out why the doctor sees nothing.",
     problem: "A lab result can get stuck between two hospital systems. The lab thinks it was sent, the doctor keeps waiting, and nobody is told.",
     solution: "The page reads the stuck message, shows where it stopped and why, and offers the repair. A second check notices when results stop coming, even if no system reports an error.",
@@ -31,6 +46,16 @@ export const DEMOS: Demo[] = [
     slug: "wrong-person", title: "Log in as the wrong person", note: "A building that is a real database. Who can see too much?",
     problem: "One small change in the rules of a database can show private papers to the wrong person. A test as one or two people often misses it.",
     solution: "After each change, the page logs in to a real Postgres database as seven different people and shows who can suddenly see too much. The same check is one file that runs on every pull request.",
+  },
+  {
+    slug: "ask-every-flight", title: "Ask every flight", note: "The release is green, but one flight cannot check in.",
+    problem: "A new version can work for 99% of the passengers and still fail for everybody on one flight. The average on the dashboard stays green.",
+    solution: "A small check looks at each flight on its own. It answers stop, go on or wait, because sometimes too few people have tried the new version to know. It runs as one Python file in a release pipeline.",
+  },
+  {
+    slug: "who-wrote-this-log", title: "Who wrote this log?", note: "Move the lamp to see which words came from the attacker.",
+    problem: "An AI agent that reads security alerts also reads words that the attacker typed, such as a file name. An order hidden there can make the agent close the alert.",
+    solution: "The part that reads gets no tools and can only answer yes or no. Plain code decides and acts. A small Python test shows if another agent takes orders from a log.",
   },
   {
     slug: "does-your-agent-leak", title: "Does your agent leak?", note: "Pick the tools of an AI agent and see if a stranger can empty it.",

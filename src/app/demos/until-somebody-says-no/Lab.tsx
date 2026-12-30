@@ -17,7 +17,8 @@ const save = (name: string, text: string, type: string) => {
 
 const Sign = ({ kind }: { kind: keyof typeof SIGNS }) => <svg viewBox="0 0 100 100" className={styles.sign} aria-hidden="true" dangerouslySetInnerHTML={{ __html: SIGNS[kind] }} />;
 
-export default function Lab() {
+/** `open` is the version without a company name. */
+export default function Lab({ open = false }: { open?: boolean }) {
   const [p, setP] = useState<Process>(EXAMPLES[0]);
   const [past, setPast] = useState<Process[]>([]);
   const [chosen, setChosen] = useState("yes");
@@ -210,7 +211,7 @@ export default function Lab() {
           <h2 id="takeTitle">Then take the script with you</h2>
           <p className={styles.lead}>When nothing gets stuck anymore, you get this process as Google Apps Script. It runs in a Google Sheet, sends the emails and keeps a log.</p>
           <div className={styles.tools}>
-            <button type="button" className={styles.main} disabled={!good} onClick={() => save("Code.gs", script(p), "text/plain")}>Download Code.gs</button>
+            <button type="button" className={styles.main} disabled={!good} onClick={() => save("Code.gs", script(p, open ? "/play/until-somebody-says-no" : undefined), "text/plain")}>Download Code.gs</button>
             <button type="button" disabled={!good} onClick={() => save("appsscript.json", MANIFEST, "application/json")}>Download appsscript.json</button>
             <button type="button" disabled={!p.steps.length} onClick={() => save("test-cases.csv", table(p, result.runs), "text/csv")}>Download the {total} test cases</button>
           </div>

@@ -4,7 +4,7 @@ import Film from "@/components/Film";
 import { DEMOS } from "@/lib/demos";
 
 const title = "The problem behind each demo";
-const description = "Twelve small demos by Jophin Babu, each with the problem it is about and how it solves it.";
+const description = `${DEMOS.length} small demos by Jophin Babu, each with the problem it is about and how it solves it.`;
 
 export const metadata: Metadata = {
   title,

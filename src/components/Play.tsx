@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { DEMOS } from "@/lib/demos";
 
-/** Moving previews of the demos. A film loads and runs only while its tile is on the screen. */
+/** Moving previews of the first four demos. A film loads and runs only while its tile is on the screen. */
 export default function Play() {
   const list = useRef<HTMLUListElement>(null);
   const [moving, setMoving] = useState(false);
@@ -30,16 +30,16 @@ export default function Play() {
 
   return (
     <section id="play" className="play wrap" aria-labelledby="play-title">
-      <div className="selected-head">
+      <div className="section-head">
         <h2 id="play-title">Play with my work</h2>
         <button type="button" className="play-pause" onClick={() => setMoving(!moving)}>
           {moving ? <Pause size={18} aria-hidden /> : <PlayIcon size={18} aria-hidden />}
           {moving ? "Pause previews" : "Play previews"}
         </button>
       </div>
-      <p className="play-why">Each one starts with a real problem. <Link className="text-link" href="/play">Read the problem and the solution of all {DEMOS.length}</Link></p>
+      <p className="play-why">Each one starts with a real problem. <Link className="text-link" href="/play">See all {DEMOS.length} demos, with the problem and the solution</Link></p>
       <ul className="play-tiles" ref={list}>
-        {DEMOS.map((t) => (
+        {DEMOS.slice(0, 4).map((t) => (
           <li key={t.slug}>
             <Link className="card" href={`/play/${t.slug}`} prefetch={false} onClick={() => sendGAEvent("event", "play_open", { demo: t.slug })}>
               <span className="card-stage"><video src={`/play/${t.slug}.mp4`} poster={`/play/${t.slug}-still.webp`} muted loop playsInline preload="none" aria-hidden tabIndex={-1} /></span>

@@ -31,7 +31,6 @@ export const portfolioAssets = {
       getPortfolioAsset("projects/roadguard/roadguard-2.jpg"),
       getPortfolioAsset("projects/roadguard/roadguard-3.png"),
     ],
-    tataTrading: getPortfolioAsset("projects/tata-trading/tata-trading.png"),
     bigChat: [
       getPortfolioAsset("projects/bigchat/bigchat-1.png"),
       getPortfolioAsset("projects/bigchat/bigchat-2.png"),
